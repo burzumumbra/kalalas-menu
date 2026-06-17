@@ -1,0 +1,111 @@
+{
+  "brand": {
+    "name": "Kalala Juice & Café",
+    "nameShort": "Kalala",
+    "tagline": "¡DisFruta cada Momento!",
+    "logo": "assets/kalalas-logo.png",
+    "menuUrl": "https://burzumumbra.github.io/kalalas-menu/"
+  },
+  "contact": {
+    "address": "Iglesia El Calvario, 2 cuadras y 20 varas al sur",
+    "city": "León, Nicaragua",
+    "phone": "7724-5618",
+    "phoneE164": "50577245618",
+    "email": "kalalajuicenicafe@gmail.com",
+    "whatsapp": "https://wa.me/50577245618",
+    "social": ["Facebook", "TikTok", "WhatsApp", "Messenger"]
+  },
+  "sections": [
+    {
+      "id": "cafes",
+      "kicker": "recién hecho",
+      "title": "Cafés",
+      "navLabel": "Cafés",
+      "groups": [
+        {
+          "title": "Calientes",
+          "items": [
+            { "name": "Americano", "price": "C$40" },
+            { "name": "Cappuccino", "price": "C$70" },
+            { "name": "Mocca", "price": "C$70" },
+            { "name": "Hot Latte", "price": "C$80" },
+            { "name": "Chocolate Caliente", "price": "C$70" },
+            { "name": "Matcha Latte", "price": "C$70" },
+            { "name": "Chai Latte", "price": "C$70" },
+            { "name": "Leche Dorada", "price": "C$70" }
+          ]
+        },
+        {
+          "title": "Fríos",
+          "items": [
+            { "name": "Frappé", "price": "C$90", "note": "café, vainilla o chocolate" },
+            { "name": "Ice Latte", "price": "C$90", "note": "café, vainilla o chocolate" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salados",
+      "kicker": "para el hambre",
+      "title": "Antojos Salados",
+      "navLabel": "Salados",
+      "note": "Todos acompañados con salsa y papas",
+      "items": [
+        {
+          "name": "Sándwiches",
+          "price": "C$150",
+          "description": "pan baguette fresco · proteína a elección · vegetales · queso blanco"
+        },
+        {
+          "name": "Quesadillas",
+          "price": "C$150",
+          "description": "tortilla de harina · proteína a elección · mozzarella y cheddar · vegetales"
+        },
+        {
+          "name": "Hot Dog Gourmet",
+          "price": "C$150",
+          "description": "pan para hot dog · salchicha · vegetales · salsas al gusto"
+        },
+        {
+          "name": "Omelette de la Casa",
+          "description": "esponjosa tortilla de huevos frescos, queso derretido y vegetales salteados, con pan tostado artesanal"
+        }
+      ]
+    },
+    {
+      "id": "dulces",
+      "kicker": "¡yummy!",
+      "title": "Antojos Dulces",
+      "navLabel": "Dulces",
+      "items": [
+        { "name": "Tres Leches", "description": "Bizcocho esponjoso bañado en tres leches y decorado con crema." },
+        { "name": "Muffins", "description": "Suaves y esponjosos, en variedad de sabores." },
+        { "name": "Donas", "description": "Esponjosas y cubiertas con deliciosos glaseados." },
+        { "name": "Galletas", "description": "Crujientes por fuera, suaves por dentro, irresistibles." },
+        { "name": "Brownie", "description": "Húmedo, intenso y chocolatudo." },
+        { "name": "Queque", "description": "Casero y esponjoso, perfecto para acompañar tu café." },
+        { "name": "Crepas", "description": "Delgadas y suaves, rellenas y decoradas a tu gusto." },
+        { "name": "Yogurt con Frutas y Granola", "description": "Yogurt natural con frutas frescas y granola crujiente." },
+        { "name": "Frutas con o sin Crema", "description": "Frescas, naturales y deliciosas. Tú eliges." }
+      ]
+    },
+    {
+      "id": "smoothies",
+      "kicker": "fresco & natural",
+      "title": "Smoothies & Batidos",
+      "navLabel": "Smoothies",
+      "note": "Costo único C$150 · suplemento deportivo disponible",
+      "items": [
+        { "name": "Maracumango", "description": "calala · mango · naranja", "price": "C$150" },
+        { "name": "Beso Banafresa", "description": "fresa · banano · crema de chía · leche", "price": "C$150" },
+        { "name": "Blue Piña Colada", "description": "piña · banano · leche · espirulina", "price": "C$150" },
+        { "name": "Rojo Refrescante", "description": "sandía · naranja · granada en polvo", "price": "C$150" },
+        { "name": "Tropical Puesta del Sol", "description": "mango · piña · fresa · naranja", "price": "C$150" },
+        { "name": "Isla Verde", "description": "espinaca · piña · banano · jengibre · naranja", "price": "C$150" },
+        { "name": "Banavena", "description": "banano · avena · crema de maní · linaza · leche", "price": "C$150" },
+        { "name": "Dulce Pasión", "description": "calala · fresa · naranja", "price": "C$150" },
+        { "name": "Chocobanano", "description": "banano · chocolate · cocoa · leche", "price": "C$150" }
+      ]
+    }
+  ]
+}

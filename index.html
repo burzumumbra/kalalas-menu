@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="oklch(0.68 0.165 52)">
+<meta name="description" content="Menú de Kalala Juice & Café — cafés, antojos y smoothies en León, Nicaragua.">
+<title>Kalala Juice & Café — Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: oklch(0.68 0.165 52);
+    --paper: oklch(0.966 0.014 95);
+    --paper-2: oklch(0.945 0.02 105);
+    --ink: oklch(0.33 0.055 148);
+    --ink-soft: oklch(0.46 0.04 148);
+    --hair: oklch(0.33 0.055 148 / 0.18);
+    --bg: oklch(0.46 0.045 130);
+    --header-h: 72px;
+    --nav-h: 48px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Spectral, Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--hair);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 20px oklch(0 0 0 / 0.08);
+  }
+  .header img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: Gloock, serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .header-text .tagline {
+    font-family: Caveat, cursive;
+    font-size: 1rem;
+    color: var(--accent);
+    margin: 2px 0 0;
+    line-height: 1;
+  }
+
+  .nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 90;
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    background: var(--bg);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    flex-shrink: 0;
+    font-family: Spectral, serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--paper);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: oklch(0.38 0.04 140);
+    transition: background 0.15s;
+  }
+  .nav a:hover,
+  .nav a:focus { background: var(--accent); outline: none; }
+
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+  }
+
+  .section {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 20px 18px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 30px oklch(0 0 0 / 0.12);
+    scroll-margin-top: calc(var(--header-h) + var(--nav-h) + 8px);
+  }
+  .kicker {
+    font-family: Caveat, cursive;
+    font-size: 1.25rem;
+    color: var(--accent);
+    text-align: center;
+    line-height: 1;
+  }
+  .sec-title {
+    font-family: Gloock, serif;
+    font-size: 1.65rem;
+    text-align: center;
+    margin: 4px 0 16px;
+    line-height: 1.1;
+  }
+  .sec-note {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: -8px 0 16px;
+  }
+
+  .grp-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 18px 0 12px;
+  }
+  .grp-head:first-of-type { margin-top: 0; }
+  .grp-head h3 {
+    font-family: Gloock, serif;
+    font-size: 1.05rem;
+    margin: 0;
+    font-weight: 400;
+  }
+  .grp-head .rule {
+    flex: 1;
+    border-top: 1.5px dotted var(--hair);
+  }
+
+  .item { margin-bottom: 14px; }
+  .item:last-child { margin-bottom: 0; }
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .row .name {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .row .dots {
+    flex: 1;
+    border-bottom: 1.5px dotted var(--hair);
+    transform: translateY(-3px);
+    min-width: 12px;
+  }
+  .row .price {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .item .desc,
+  .item .note {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-top: 3px;
+  }
+  .item .note { font-style: italic; }
+
+  .footer {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+    text-align: center;
+  }
+  .footer-card {
+    background: var(--ink);
+    color: oklch(0.92 0.012 90);
+    border-radius: 12px;
+    padding: 24px 20px;
+  }
+  .footer-card .tagline {
+    font-family: Caveat, cursive;
+    font-size: 1.5rem;
+    color: oklch(0.86 0.07 90);
+    margin-bottom: 12px;
+  }
+  .footer-card p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: oklch(0.85 0.02 90);
+  }
+  .footer-card a {
+    color: oklch(0.86 0.07 90);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .footer-card a:hover { text-decoration: underline; }
+  .wa-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: var(--paper) !important;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none !important;
+  }
+  .wa-btn:hover { filter: brightness(1.05); text-decoration: none !important; }
+  .social {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: oklch(0.75 0.02 90);
+    letter-spacing: 0.3px;
+  }
+
+  .loading, .error {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--paper);
+    font-size: 1rem;
+  }
+  .error { color: oklch(0.85 0.1 30); }
+</style>
+</head>
+<body>
+
+<header class="header" id="top">
+  <img src="assets/kalalas-logo.png" alt="" id="logo">
+  <div class="header-text">
+    <h1 id="brand-name">Kalala Juice & Café</h1>
+    <p class="tagline" id="brand-tagline">¡DisFruta cada Momento!</p>
+  </div>
+</header>
+
+<nav class="nav" id="nav" hidden></nav>
+
+<main id="menu">
+  <p class="loading">Cargando menú…</p>
+</main>
+
+<footer class="footer" id="footer" hidden></footer>
+
+<script>
+(function () {
+  const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  function rowHtml(name, price) {
+    if (!price) return `<div class="row"><span class="name">${esc(name)}</span></div>`;
+    return `<div class="row"><span class="name">${esc(name)}</span><span class="dots"></span><span class="price">${esc(price)}</span></div>`;
+  }
+
+  function itemHtml(item) {
+    let html = `<div class="item">${rowHtml(item.name, item.price)}`;
+    if (item.description) html += `<div class="desc">${esc(item.description)}</div>`;
+    if (item.note) html += `<div class="note">${esc(item.note)}</div>`;
+    return html + '</div>';
+  }
+
+  function renderSection(sec) {
+    let body = '';
+    if (sec.groups) {
+      body = sec.groups.map(g => `
+        <div class="grp-head"><h3>${esc(g.title)}</h3><span class="rule"></span></div>
+        ${g.items.map(itemHtml).join('')}
+      `).join('');
+    } else if (sec.items) {
+      body = sec.items.map(itemHtml).join('');
+    }
+    return `
+      <section class="section" id="${esc(sec.id)}">
+        <div class="kicker">${esc(sec.kicker)}</div>
+        <h2 class="sec-title">${esc(sec.title)}</h2>
+        ${sec.note ? `<p class="sec-note">${esc(sec.note)}</p>` : ''}
+        ${body}
+      </section>`;
+  }
+
+  fetch('menu.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      document.title = `${data.brand.name} — Menú`;
+      document.getElementById('brand-name').textContent = data.brand.name;
+      document.getElementById('brand-tagline').textContent = data.brand.tagline;
+      document.getElementById('logo').alt = data.brand.name;
+
+      const nav = document.getElementById('nav');
+      nav.innerHTML = data.sections.map(s =>
+        `<a href="#${esc(s.id)}">${esc(s.navLabel || s.title)}</a>`
+      ).join('');
+      nav.hidden = false;
+
+      document.getElementById('menu').innerHTML = data.sections.map(renderSection).join('');
+
+      const c = data.contact;
+      document.getElementById('footer').innerHTML = `
+        <div class="footer-card">
+          <div class="tagline">${esc(data.brand.tagline)}</div>
+          <p>${esc(c.address)}<br>${esc(c.city)}</p>
+          <p><a href="tel:+${esc(c.phoneE164)}">Tel / WhatsApp · ${esc(c.phone)}</a></p>
+          <p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>
+          <a class="wa-btn" href="${esc(c.whatsapp)}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <p class="social">${esc(c.social.join(' · '))}</p>
+        </div>`;
+      document.getElementById('footer').hidden = false;
+
+      const header = document.querySelector('.header');
+      const navEl = document.getElementById('nav');
+      const ro = new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+        document.documentElement.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
+      });
+      ro.observe(header);
+      ro.observe(navEl);
+    })
+    .catch(() => {
+      document.getElementById('menu').innerHTML =
+        '<p class="error">No se pudo cargar el menú. Abrí esta página con un servidor local o desde GitHub Pages.</p>';
+    });
+})();
+</script>
+</body>
+</html>

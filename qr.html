@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalala Juice & Café — Código QR del Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: oklch(0.68 0.165 52);
+    --paper: oklch(0.966 0.014 95);
+    --ink: oklch(0.33 0.055 148);
+    --ink-soft: oklch(0.46 0.04 148);
+    --bg: oklch(0.46 0.045 130);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Spectral, Georgia, serif;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: var(--paper);
+    border-radius: 16px;
+    padding: 32px 28px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 40px oklch(0 0 0 / 0.2);
+  }
+  h1 {
+    font-family: Gloock, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .tagline {
+    font-family: Caveat, cursive;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin: 0 0 24px;
+  }
+  #qrcode {
+    display: inline-block;
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  #qrcode img,
+  #qrcode canvas {
+    display: block;
+    margin: 0 auto;
+  }
+  .url {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    word-break: break-all;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .url a { color: var(--accent); }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn {
+    font-family: Spectral, serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--paper);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid oklch(0.33 0.055 148 / 0.25);
+  }
+  .hint {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Kalala Juice & Café</h1>
+  <p class="tagline">Escaneá para ver el menú</p>
+  <div id="qrcode"></div>
+  <p class="url" id="url-display"></p>
+  <div class="actions">
+    <button class="btn btn-primary" id="download-btn" type="button">Descargar QR (PNG)</button>
+    <a class="btn btn-secondary" href="index.html">Ver menú</a>
+  </div>
+  <p class="hint">Imprimí este código en la mesa, mostrador o menú físico. Los clientes escanean y ven el menú en su teléfono.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  const MENU_URL = 'https://burzumumbra.github.io/kalalas-menu/';
+
+  document.getElementById('url-display').innerHTML =
+    `<a href="${MENU_URL}" target="_blank" rel="noopener">${MENU_URL}</a>`;
+
+  const qr = new QRCode(document.getElementById('qrcode'), {
+    text: MENU_URL,
+    width: 220,
+    height: 220,
+    colorDark: '#2d4a3e',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  document.getElementById('download-btn').addEventListener('click', function () {
+    const canvas = document.querySelector('#qrcode canvas');
+    if (!canvas) return;
+    const link = document.createElement('a');
+    link.download = 'kalala-menu-qr.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+})();
+</script>
+</body>
+</html>
