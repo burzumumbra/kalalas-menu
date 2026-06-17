@@ -6,20 +6,23 @@
 <title>Kalala Juice & Café — Código QR del Menú</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Karla:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --accent: oklch(0.68 0.165 52);
+    --accent-deep: oklch(0.58 0.15 52);
+    --green-dark: oklch(0.33 0.055 148);
+    --green: oklch(0.40 0.05 148);
     --paper: oklch(0.966 0.014 95);
-    --ink: oklch(0.33 0.055 148);
+    --bg: oklch(0.88 0.025 130);
     --ink-soft: oklch(0.46 0.04 148);
-    --bg: oklch(0.46 0.045 130);
+    --hair: oklch(0.33 0.055 148 / 0.18);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
-    font-family: Spectral, Georgia, serif;
+    font-family: Karla, system-ui, sans-serif;
     background: var(--bg);
     display: flex;
     align-items: center;
@@ -33,14 +36,15 @@
     max-width: 400px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 12px 40px oklch(0 0 0 / 0.2);
+    box-shadow: 0 12px 40px oklch(0.33 0.055 148 / 0.15);
+    border: 1px solid var(--hair);
   }
   h1 {
-    font-family: Gloock, serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: 1.4rem;
-    font-weight: 400;
+    font-weight: 700;
     margin: 0 0 4px;
-    color: var(--ink);
+    color: var(--green-dark);
   }
   .tagline {
     font-family: Caveat, cursive;
@@ -67,32 +71,39 @@
     margin-bottom: 20px;
     line-height: 1.5;
   }
-  .url a { color: var(--accent); }
+  .url a { color: var(--green); }
   .actions {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
   .btn {
-    font-family: Spectral, serif;
+    font-family: Karla, sans-serif;
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 700;
     padding: 12px 20px;
-    border-radius: 999px;
+    min-height: 48px;
+    border-radius: 12px;
     border: none;
     cursor: pointer;
     text-decoration: none;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, box-shadow 0.2s;
   }
   .btn-primary {
     background: var(--accent);
     color: var(--paper);
+    box-shadow: 0 4px 14px oklch(0.68 0.165 52 / 0.35);
   }
+  .btn-primary:hover { background: var(--accent-deep); }
   .btn-secondary {
     background: transparent;
-    color: var(--ink);
-    border: 1.5px solid oklch(0.33 0.055 148 / 0.25);
+    color: var(--green-dark);
+    border: 1.5px solid var(--hair);
   }
+  .btn-secondary:hover { background: oklch(0.55 0.10 150 / 0.1); }
   .hint {
     font-size: 0.8rem;
     color: var(--ink-soft);
@@ -126,7 +137,7 @@
     text: MENU_URL,
     width: 220,
     height: 220,
-    colorDark: '#2d4a3e',
+    colorDark: '#2D4A3E',
     colorLight: '#ffffff',
     correctLevel: QRCode.CorrectLevel.H
   });
