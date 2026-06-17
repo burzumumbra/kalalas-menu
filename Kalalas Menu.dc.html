@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:oklch(0.46 0.045 130);}
+</style>
+</helmet>
+
+<div class="menu" style="--accent: {{ accentColor }}; --paper:oklch(0.966 0.014 95); --paper-2:oklch(0.945 0.02 105); --ink:oklch(0.33 0.055 148); --ink-soft:oklch(0.46 0.04 148); --hair:oklch(0.33 0.055 148 / 0.18); --leaf:oklch(0.62 0.13 140); min-height:100vh; background:radial-gradient(120% 80% at 50% -10%, oklch(0.52 0.05 132) 0%, oklch(0.44 0.045 130) 60%, oklch(0.39 0.04 130) 100%); padding:72px 40px 96px; font-family:Spectral,Georgia,serif;">
+
+  <!-- ===== TITLE ===== -->
+  <div style="max-width:980px;margin:0 auto 8px;text-align:center;color:oklch(0.95 0.02 95);">
+    <div style="font-family:Caveat,cursive;font-size:30px;color:oklch(0.86 0.07 90);line-height:1;">DisFruta cada momento</div>
+    <h1 style="font-family:Gloock,serif;font-weight:400;font-size:58px;line-height:1.02;margin:10px 0 0;letter-spacing:0.3px;">Kalala Juice &amp; Café</h1>
+    <div style="font-family:Spectral;font-style:italic;font-size:16px;color:oklch(0.88 0.025 100);margin-top:14px;letter-spacing:0.4px;">Diseño de menú plegable — León, Nicaragua</div>
+  </div>
+
+  <!-- ===== SECTION: EXTERIOR ===== -->
+  <div style="max-width:1080px;margin:64px auto 0;">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:26px;color:oklch(0.9 0.03 95);">
+      <div style="font-family:Gloock,serif;font-size:22px;letter-spacing:0.5px;">01 · Exterior</div>
+      <div style="flex:1;height:1px;background:oklch(0.95 0.02 95 / 0.28);"></div>
+      <div style="font-family:Caveat,cursive;font-size:22px;color:oklch(0.86 0.07 90);">así se ve cerrado</div>
+    </div>
+
+    <div style="display:flex;gap:48px;justify-content:center;flex-wrap:wrap;">
+
+      <!-- FRONT COVER -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <div style="position:relative;width:430px;height:430px;border-radius:3px;background:var(--paper);box-shadow:14px 16px 0 -2px oklch(0.30 0.03 90 / 0.10), 0 30px 60px -24px oklch(0.10 0.03 90 / 0.55);overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(140% 120% at 50% 0%, oklch(1 0 0 / 0.5), transparent 55%), radial-gradient(100% 100% at 100% 100%, oklch(0.3 0.03 70 / 0.05), transparent 60%);"></div>
+          <div style="position:absolute;inset:18px;border:1px solid var(--hair);border-radius:2px;"></div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <img src="assets/kalalas-logo.png" alt="Kalala Juice &amp; Café" style="width:330px;height:330px;object-fit:contain;" />
+            <div style="font-family:Caveat,cursive;font-size:27px;color:var(--accent);margin-top:-6px;">¡DisFruta cada Momento!</div>
+          </div>
+        </div>
+        <div style="font-family:Caveat,cursive;font-size:21px;color:oklch(0.9 0.03 95);">portada</div>
+      </div>
+
+      <!-- BACK / CONTACT -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <div style="position:relative;width:430px;height:430px;border-radius:3px;background:var(--paper);box-shadow:14px 16px 0 -2px oklch(0.30 0.03 90 / 0.10), 0 30px 60px -24px oklch(0.10 0.03 90 / 0.55);overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(140% 120% at 50% 0%, oklch(1 0 0 / 0.5), transparent 55%);"></div>
+          <div style="position:absolute;inset:18px;border:1px solid var(--hair);border-radius:2px;"></div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 48px;">
+            <div style="position:relative;width:46px;height:50px;margin-bottom:18px;">
+              <div style="position:absolute;top:-2px;left:30px;width:2px;height:20px;background:var(--ink-soft);transform:rotate(18deg);border-radius:2px;"></div>
+              <div style="position:absolute;top:8px;left:5px;width:36px;height:40px;border:2px solid var(--ink);border-radius:4px 4px 9px 9px;clip-path:polygon(8% 0,92% 0,84% 100%,16% 100%);"></div>
+              <div style="position:absolute;top:15px;left:7px;width:32px;height:2px;background:var(--accent);"></div>
+            </div>
+            <div style="font-family:Gloock,serif;font-size:28px;color:var(--ink);line-height:1.1;">Kalala Juice &amp; Café</div>
+            <div style="width:48px;height:2px;background:var(--accent);margin:16px 0;"></div>
+            <div style="font-family:Spectral;font-size:15px;color:var(--ink-soft);line-height:1.65;">Iglesia El Calvario, 2 c. y 20 vrs<br>al sur · León, Nicaragua</div>
+            <div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);letter-spacing:0.5px;margin-top:14px;">Tel / WhatsApp · 7724-5618</div>
+            <div style="font-family:Spectral;font-size:14px;color:var(--ink-soft);margin-top:5px;">kalalajuicenicafe<span>&#64;</span>gmail<span>&#46;</span>com</div>
+            <div style="font-family:Spectral;font-size:13px;color:var(--ink-soft);letter-spacing:0.6px;margin-top:14px;">Facebook · TikTok · WhatsApp · Messenger</div>
+            <div style="font-family:Caveat,cursive;font-size:24px;color:var(--accent);margin-top:16px;">¡DisFruta cada Momento!</div>
+          </div>
+        </div>
+        <div style="font-family:Caveat,cursive;font-size:21px;color:oklch(0.9 0.03 95);">contraportada</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION: INTERIOR ===== -->
+  <div style="max-width:1080px;margin:80px auto 0;">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:26px;color:oklch(0.9 0.03 95);">
+      <div style="font-family:Gloock,serif;font-size:22px;letter-spacing:0.5px;">02 · Interior</div>
+      <div style="flex:1;height:1px;background:oklch(0.95 0.02 95 / 0.28);"></div>
+      <div style="font-family:Caveat,cursive;font-size:22px;color:oklch(0.86 0.07 90);">desplegado — las caras largas</div>
+    </div>
+
+    <div style="display:flex;gap:56px;justify-content:center;flex-wrap:wrap;align-items:flex-start;">
+
+      <!-- ===================== CARA A — CAFÉS ===================== -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <div style="width:430px;border-radius:3px;background:var(--paper);box-shadow:0 34px 70px -28px oklch(0.10 0.03 90 / 0.6);overflow:hidden;">
+
+          <!-- A1 cover panel (rotated) -->
+          <div style="position:relative;min-height:430px;padding:46px 44px;border-bottom:1.5px dashed var(--hair);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+            <div style="transform:rotate(180deg);display:flex;flex-direction:column;align-items:center;">
+              <img src="assets/kalalas-logo.png" alt="Kalala Juice &amp; Café" style="width:300px;height:300px;object-fit:contain;" />
+              <div style="font-family:Caveat,cursive;font-size:24px;color:var(--accent);margin-top:-2px;">¡DisFruta cada Momento!</div>
+            </div>
+          </div>
+
+          <!-- A2 contact panel (upright) -->
+          <div style="position:relative;min-height:430px;padding:50px 46px;border-bottom:1.5px dashed var(--hair);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+            <div style="position:relative;width:42px;height:46px;margin-bottom:16px;">
+              <div style="position:absolute;top:-2px;left:27px;width:2px;height:18px;background:var(--ink-soft);transform:rotate(18deg);border-radius:2px;"></div>
+              <div style="position:absolute;top:7px;left:4px;width:33px;height:37px;border:2px solid var(--ink);border-radius:4px 4px 9px 9px;clip-path:polygon(8% 0,92% 0,84% 100%,16% 100%);"></div>
+              <div style="position:absolute;top:13px;left:6px;width:29px;height:2px;background:var(--accent);"></div>
+            </div>
+            <div style="font-family:Gloock,serif;font-size:26px;color:var(--ink);line-height:1.12;">Kalala Juice &amp; Café</div>
+            <div style="width:46px;height:2px;background:var(--accent);margin:16px 0;"></div>
+            <div style="font-family:Caveat,cursive;font-size:18px;color:var(--accent);margin-bottom:2px;">¿Dónde estamos?</div>
+            <div style="font-family:Spectral;font-size:15px;color:var(--ink-soft);line-height:1.6;">Iglesia El Calvario, 2 cuadras y<br>20 varas al sur · León, Nicaragua</div>
+            <div style="font-family:Spectral;font-weight:600;font-size:16px;color:var(--ink);margin-top:14px;">Tel / WhatsApp · 7724-5618</div>
+            <div style="font-family:Spectral;font-size:14px;color:var(--ink-soft);margin-top:4px;">kalalajuicenicafe<span>&#64;</span>gmail<span>&#46;</span>com</div>
+            <div style="font-family:Spectral;font-size:13px;color:var(--ink-soft);letter-spacing:0.5px;margin-top:14px;">Facebook · TikTok · WhatsApp · Messenger</div>
+            <div style="font-family:Caveat,cursive;font-size:23px;color:var(--accent);margin-top:14px;">¡DisFruta cada Momento!</div>
+          </div>
+
+          <!-- A3 cafés panel (rotated) -->
+          <div style="position:relative;min-height:430px;padding:46px 44px;">
+            <div style="transform:rotate(180deg);">
+              <div style="text-align:center;margin-bottom:26px;">
+                <div style="font-family:Caveat,cursive;font-size:22px;color:var(--accent);line-height:1;">recién hecho</div>
+                <div style="font-family:Gloock,serif;font-size:33px;color:var(--ink);line-height:1;margin-top:2px;">Cafés</div>
+              </div>
+
+              <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px;">
+                <h3 style="font-family:Gloock,serif;font-size:20px;color:var(--ink);margin:0;">Calientes</h3>
+                <div style="flex:1;height:1px;border-top:1.5px dotted var(--hair);"></div>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px;">
+                <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Americano</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$40</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px;">
+                <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Cappuccino</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$70</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px;">
+                <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Mocca</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$70</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px;">
+                <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Hot Latte</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$80</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px;">
+                <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Chocolate Caliente</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$70</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px;">
+                <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Matcha Latte</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$70</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px;">
+                <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Chai Latte</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$70</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:28px;">
+                <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Leche Dorada</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$70</span>
+              </div>
+
+              <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px;">
+                <h3 style="font-family:Gloock,serif;font-size:20px;color:var(--ink);margin:0;">Fríos</h3>
+                <div style="flex:1;height:1px;border-top:1.5px dotted var(--hair);"></div>
+              </div>
+              <div style="margin-bottom:11px;">
+                <div style="display:flex;align-items:baseline;gap:8px;">
+                  <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Frappé</span>
+                  <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                  <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$90</span>
+                </div>
+                <div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);">café, vainilla o chocolate</div>
+              </div>
+              <div>
+                <div style="display:flex;align-items:baseline;gap:8px;">
+                  <span style="font-family:Spectral;font-size:16px;color:var(--ink);">Ice Latte</span>
+                  <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                  <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$90</span>
+                </div>
+                <div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);">café, vainilla o chocolate</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div style="font-family:Caveat,cursive;font-size:21px;color:oklch(0.9 0.03 95);">Cara A — Portada · Contacto · Cafés</div>
+      </div>
+
+      <!-- ===================== CARA B — ANTOJOS & SMOOTHIES ===================== -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <div style="width:430px;border-radius:3px;background:var(--paper);box-shadow:0 34px 70px -28px oklch(0.10 0.03 90 / 0.6);overflow:hidden;">
+
+          <!-- B1 antojos salados -->
+          <div style="position:relative;min-height:430px;padding:46px 44px;border-bottom:1.5px dashed var(--hair);">
+            <div style="text-align:center;margin-bottom:8px;">
+              <div style="font-family:Caveat,cursive;font-size:22px;color:var(--accent);line-height:1;">para el hambre</div>
+              <div style="font-family:Gloock,serif;font-size:30px;color:var(--ink);line-height:1.04;margin-top:2px;">Antojos Salados</div>
+            </div>
+            <div style="font-family:Spectral;font-style:italic;font-size:13.5px;color:var(--ink-soft);text-align:center;margin-bottom:24px;">Todos acompañados con salsa y papas</div>
+
+            <div style="margin-bottom:18px;">
+              <div style="display:flex;align-items:baseline;gap:8px;">
+                <span style="font-family:Spectral;font-weight:600;font-size:18px;color:var(--ink);">Sándwiches</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$150</span>
+              </div>
+              <div style="font-family:Spectral;font-style:italic;font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-top:3px;">pan baguette fresco · proteína a elección · vegetales frescos · queso blanco</div>
+            </div>
+            <div style="margin-bottom:18px;">
+              <div style="display:flex;align-items:baseline;gap:8px;">
+                <span style="font-family:Spectral;font-weight:600;font-size:18px;color:var(--ink);">Quesadillas</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$150</span>
+              </div>
+              <div style="font-family:Spectral;font-style:italic;font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-top:3px;">tortilla de harina · proteína a elección · mozzarella y cheddar · vegetales frescos</div>
+            </div>
+            <div style="margin-bottom:18px;">
+              <div style="display:flex;align-items:baseline;gap:8px;">
+                <span style="font-family:Spectral;font-weight:600;font-size:18px;color:var(--ink);">Hot Dog Gourmet</span>
+                <span style="flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-4px);"></span>
+                <span style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--accent);">C$150</span>
+              </div>
+              <div style="font-family:Spectral;font-style:italic;font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-top:3px;">pan para hot dog · salchicha · vegetales · salsas al gusto</div>
+            </div>
+            <div>
+              <div style="font-family:Spectral;font-weight:600;font-size:18px;color:var(--ink);">Omelette de la Casa</div>
+              <div style="font-family:Spectral;font-style:italic;font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-top:3px;">esponjosa tortilla de huevos frescos, queso derretido y vegetales salteados, con pan tostado artesanal</div>
+            </div>
+          </div>
+
+          <!-- B2 antojos dulces -->
+          <div style="position:relative;min-height:430px;padding:46px 44px;border-bottom:1.5px dashed var(--hair);">
+            <div style="text-align:center;margin-bottom:24px;">
+              <div style="font-family:Caveat,cursive;font-size:22px;color:var(--accent);line-height:1;">¡yummy!</div>
+              <div style="font-family:Gloock,serif;font-size:30px;color:var(--ink);line-height:1.04;margin-top:2px;">Antojos Dulces</div>
+            </div>
+
+            <div style="margin-bottom:13px;"><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Tres Leches</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Bizcocho esponjoso bañado en tres leches y decorado con crema.</div></div>
+            <div style="margin-bottom:13px;"><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Muffins</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Suaves y esponjosos, en variedad de sabores.</div></div>
+            <div style="margin-bottom:13px;"><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Donas</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Esponjosas y cubiertas con deliciosos glaseados.</div></div>
+            <div style="margin-bottom:13px;"><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Galletas</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Crujientes por fuera y suaves por dentro, irresistibles.</div></div>
+            <div style="margin-bottom:13px;"><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Brownie</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Húmedo, intenso y chocolatudo.</div></div>
+            <div style="margin-bottom:13px;"><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Queque</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Casero y esponjoso, perfecto para acompañar tu café.</div></div>
+            <div style="margin-bottom:13px;"><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Crepas</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Delgadas y suaves, rellenas y decoradas a tu gusto.</div></div>
+            <div style="margin-bottom:13px;"><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Yogurt con Frutas y Granola</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Yogurt natural con frutas frescas y granola crujiente.</div></div>
+            <div><div style="font-family:Spectral;font-weight:600;font-size:17px;color:var(--ink);">Frutas con o sin Crema</div><div style="font-family:Spectral;font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:1px;">Frescas, naturales y deliciosas. Tú eliges.</div></div>
+          </div>
+
+          <!-- B3 smoothies y batidos -->
+          <div style="position:relative;min-height:430px;padding:46px 44px;">
+            <div style="text-align:center;margin-bottom:6px;">
+              <div style="font-family:Caveat,cursive;font-size:22px;color:var(--accent);line-height:1;">fresco &amp; natural</div>
+              <div style="font-family:Gloock,serif;font-size:29px;color:var(--ink);line-height:1.04;margin-top:2px;">Smoothies &amp; Batidos</div>
+            </div>
+            <div style="font-family:Spectral;font-style:italic;font-size:13.5px;color:var(--ink-soft);text-align:center;margin-bottom:22px;">Costo único C$150 · suplemento deportivo disponible</div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;">
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Maracumango</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">calala · mango · naranja</div></div>
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Beso Banafresa</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">fresa · banano · crema de chía · leche</div></div>
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Blue Piña Colada</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">piña · banano · leche · espirulina</div></div>
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Rojo Refrescante</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">sandía · naranja · granada en polvo</div></div>
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Tropical Puesta del Sol</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">mango · piña · fresa · naranja</div></div>
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Isla Verde</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">espinaca · piña · banano · jengibre · naranja</div></div>
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Banavena</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">banano · avena · crema de maní · linaza · leche</div></div>
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Dulce Pasión</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">calala · fresa · naranja</div></div>
+              <div><div style="font-family:Spectral;font-weight:600;font-size:15px;color:var(--ink);">Chocobanano</div><div style="font-family:Spectral;font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:1px;">banano · chocolate · cocoa · leche</div></div>
+            </div>
+
+            <div style="background:var(--ink);border-radius:8px;padding:16px 20px;text-align:center;margin-top:26px;">
+              <div style="font-family:Caveat,cursive;font-size:24px;color:oklch(0.86 0.07 90);line-height:1;">¡DisFruta cada Momento!</div>
+              <div style="font-family:Spectral;font-size:13px;color:oklch(0.92 0.012 90);line-height:1.5;margin-top:6px;">Iglesia El Calvario, 2 c. y 20 vrs al sur · León · 7724-5618</div>
+            </div>
+          </div>
+
+        </div>
+        <div style="font-family:Caveat,cursive;font-size:21px;color:oklch(0.9 0.03 95);">Cara B — Salados · Dulces · Smoothies</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:1960},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;oklch(0.68 0.165 52)&quot;,&quot;options&quot;:[&quot;oklch(0.68 0.165 52)&quot;,&quot;oklch(0.55 0.16 12)&quot;,&quot;oklch(0.55 0.10 150)&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accentColor: this.props.accent ?? 'oklch(0.68 0.165 52)'
+    };
+  }
+}
+</script>
+</body>
+</html>

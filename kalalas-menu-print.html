@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kalalas — Menú Trifold (A4 imprimible)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Print geometry: A4 landscape trifold ===== */
+  @page { size: A4 landscape; margin: 0; }
+
+  :root{
+    --accent:oklch(0.68 0.165 52);     /* naranja logo */
+    --leaf:oklch(0.55 0.10 150);       /* verde hoja  */
+    --paper:oklch(0.966 0.014 95);
+    --paper-2:oklch(0.945 0.02 105);
+    --ink:oklch(0.33 0.055 148);
+    --ink-soft:oklch(0.46 0.04 148);
+    --hair:oklch(0.33 0.055 148 / 0.18);
+    --panel:99mm;                       /* 297mm / 3 */
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:oklch(0.46 0.045 130);
+    font-family:Spectral,Georgia,serif;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  /* On-screen helper banner (never prints) */
+  .helper{
+    max-width:1120px;margin:24px auto;padding:18px 22px;border-radius:10px;
+    background:oklch(0.98 0.01 95);color:oklch(0.3 0.05 148);
+    font-family:Spectral;font-size:14px;line-height:1.6;
+    box-shadow:0 10px 30px -16px oklch(0 0 0 / 0.5);
+  }
+  .helper b{color:var(--accent);}
+  .helper code{background:oklch(0.92 0.02 110);padding:1px 6px;border-radius:4px;font-size:13px;}
+
+  /* ===== A sheet ===== */
+  .sheet{
+    width:297mm;height:210mm;
+    margin:24px auto;
+    background:var(--paper);
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 30px 70px -30px oklch(0 0 0 / 0.6);
+    position:relative;
+  }
+  .sheet::after{ /* fold guides on screen + print */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to right, transparent calc(var(--panel) - 0.15mm), var(--hair) calc(var(--panel) - 0.15mm), var(--hair) calc(var(--panel) + 0.15mm), transparent calc(var(--panel) + 0.15mm)),
+      linear-gradient(to right, transparent calc(2*var(--panel) - 0.15mm), var(--hair) calc(2*var(--panel) - 0.15mm), var(--hair) calc(2*var(--panel) + 0.15mm), transparent calc(2*var(--panel) + 0.15mm));
+  }
+
+  .panel{
+    width:var(--panel);height:210mm;
+    padding:13mm 11mm;
+    position:relative;
+    display:flex;flex-direction:column;
+  }
+  .panel + .panel{border-left:0.2mm dashed var(--hair);}
+
+  /* ----- shared bits ----- */
+  .kicker{font-family:Caveat,cursive;font-size:20px;color:var(--accent);line-height:1;text-align:center;}
+  .secTitle{font-family:Gloock,serif;font-size:27px;color:var(--ink);line-height:1.02;text-align:center;margin:2px 0 0;}
+  .note{font-family:Spectral;font-style:italic;font-size:11.5px;color:var(--ink-soft);text-align:center;}
+  .grpHead{display:flex;align-items:baseline;gap:8px;margin:14px 0 9px;}
+  .grpHead h3{font-family:Gloock,serif;font-size:17px;color:var(--ink);margin:0;}
+  .grpHead .rule{flex:1;height:1px;border-top:1.2px dotted var(--hair);}
+  .row{display:flex;align-items:baseline;gap:6px;margin-bottom:7px;}
+  .row .name{font-family:Spectral;font-size:13.5px;color:var(--ink);}
+  .row .dots{flex:1;border-bottom:1.2px dotted var(--hair);transform:translateY(-3px);}
+  .row .price{font-family:Spectral;font-weight:600;font-size:13px;color:var(--accent);}
+  .sub{font-family:Spectral;font-style:italic;font-size:11px;color:var(--ink-soft);line-height:1.4;margin:-3px 0 8px;}
+  .item{margin-bottom:9px;}
+  .item .t{font-family:Spectral;font-weight:600;font-size:13.5px;color:var(--ink);}
+  .item .d{font-family:Spectral;font-style:italic;font-size:11px;color:var(--ink-soft);line-height:1.4;margin-top:1px;}
+
+  /* ----- hero image band (AI photo slot, has graceful fallback) ----- */
+  .hero{
+    height:34mm;border-radius:3mm;margin-bottom:6mm;
+    background-color:var(--paper-2);
+    background-size:cover;background-position:center;
+    border:0.2mm solid var(--hair);
+    position:relative;overflow:hidden;
+    background-repeat:no-repeat;
+  }
+  .hero::after{ /* subtle gradient so text-over-photo stays legible if used */
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 50% 0%, oklch(1 0 0 / 0.18), transparent 60%);
+  }
+  .hero.cafes   {background-image:url('assets/hero-cafes.png');}
+  .hero.salados {background-image:url('assets/hero-salados.png');}
+  .hero.dulces  {background-image:url('assets/hero-dulces.png');}
+  .hero.smooth  {background-image:url('assets/hero-smoothies.png');}
+
+  /* cover panel */
+  .cover{align-items:center;justify-content:center;text-align:center;gap:0;}
+  .cover img{width:78mm;height:78mm;object-fit:contain;}
+  .cover .tag{font-family:Caveat,cursive;font-size:26px;color:var(--accent);margin-top:-4mm;}
+
+  /* contact panel */
+  .contact{align-items:center;justify-content:center;text-align:center;}
+  .contact .name{font-family:Gloock,serif;font-size:24px;color:var(--ink);line-height:1.12;}
+  .contact .bar{width:14mm;height:0.7mm;background:var(--accent);margin:5mm 0;}
+  .contact .lbl{font-family:Caveat,cursive;font-size:17px;color:var(--accent);margin-bottom:1mm;}
+  .contact .info{font-family:Spectral;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+  .contact .tel{font-family:Spectral;font-weight:600;font-size:14px;color:var(--ink);margin-top:4mm;}
+  .contact .social{font-family:Spectral;font-size:11px;color:var(--ink-soft);letter-spacing:0.5px;margin-top:4mm;}
+  .contact .tag{font-family:Caveat,cursive;font-size:22px;color:var(--accent);margin-top:4mm;}
+  .cupmark{position:relative;width:11mm;height:12mm;margin-bottom:4mm;}
+  .cupmark .straw{position:absolute;top:-1px;left:7mm;width:0.6mm;height:5mm;background:var(--ink-soft);transform:rotate(18deg);border-radius:2px;}
+  .cupmark .body{position:absolute;top:2mm;left:1mm;width:9mm;height:9.5mm;border:0.6mm solid var(--ink);border-radius:1mm 1mm 2.5mm 2.5mm;clip-path:polygon(8% 0,92% 0,84% 100%,16% 100%);}
+  .cupmark .line{position:absolute;top:3.5mm;left:1.6mm;width:7.6mm;height:0.6mm;background:var(--accent);}
+
+  /* footer ribbon on smoothies panel */
+  .ribbon{background:var(--ink);border-radius:2mm;padding:4mm 5mm;text-align:center;margin-top:auto;}
+  .ribbon .big{font-family:Caveat,cursive;font-size:22px;color:oklch(0.86 0.07 90);line-height:1;}
+  .ribbon .sm{font-family:Spectral;font-size:11px;color:oklch(0.92 0.012 90);line-height:1.5;margin-top:2mm;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;}
+  .grid2 .t{font-family:Spectral;font-weight:600;font-size:12.5px;color:var(--ink);}
+  .grid2 .d{font-family:Spectral;font-size:10px;color:var(--ink-soft);line-height:1.35;margin-top:1px;}
+
+  @media print{
+    body{background:#fff;}
+    .helper{display:none;}
+    .sheet{margin:0;box-shadow:none;page-break-after:always;}
+    .sheet:last-of-type{page-break-after:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="helper">
+  <b>Cómo imprimir:</b> Imprimir a <b>doble cara (dúplex)</b>, tamaño <b>A4 horizontal</b>, escala 100% (sin ajuste).
+  Voltear por el <b>borde corto</b>. Luego doblar en 3 por las líneas guía. &nbsp;|&nbsp;
+  <b>Hoja 1 (afuera):</b> Portada · Contacto · Cafés &nbsp;•&nbsp; <b>Hoja 2 (adentro):</b> Salados · Dulces · Smoothies.
+  <br>Las fotos de cada sección se cargan desde <code>assets/hero-*.png</code> (se generan por IA). Sin foto, el panel imprime limpio con fondo crema.
+</div>
+
+<!-- ============================================================= -->
+<!-- HOJA 1 — EXTERIOR : Portada · Contacto · Cafés                -->
+<!-- ============================================================= -->
+<div class="sheet">
+
+  <!-- PANEL: PORTADA -->
+  <div class="panel cover">
+    <img src="assets/kalalas-logo.png" alt="Kalalas Juicetin Café">
+    <div class="tag">¡DisFruta cada Momento!</div>
+  </div>
+
+  <!-- PANEL: CONTACTO (contraportada) -->
+  <div class="panel contact">
+    <div class="cupmark"><span class="straw"></span><span class="body"></span><span class="line"></span></div>
+    <div class="name">Kalalas<br>Juicetin&nbsp;Café</div>
+    <div class="bar"></div>
+    <div class="lbl">¿Dónde estamos?</div>
+    <div class="info">Iglesia El Calvario, 2 cuadras<br>y 20 varas al sur<br>León, Nicaragua</div>
+    <div class="tel">Tel / WhatsApp · 7724-5618</div>
+    <div class="info" style="margin-top:2mm;">kalalajuicenicafe&#64;gmail&#46;com</div>
+    <div class="social">Facebook · TikTok · WhatsApp · Messenger</div>
+    <div class="tag">¡DisFruta cada Momento!</div>
+  </div>
+
+  <!-- PANEL: CAFÉS -->
+  <div class="panel">
+    <div class="kicker">recién hecho</div>
+    <div class="secTitle">Cafés</div>
+    <div class="hero cafes" style="margin-top:5mm;"></div>
+
+    <div class="grpHead"><h3>Calientes</h3><span class="rule"></span></div>
+    <div class="row"><span class="name">Americano</span><span class="dots"></span><span class="price">C$40</span></div>
+    <div class="row"><span class="name">Cappuccino</span><span class="dots"></span><span class="price">C$70</span></div>
+    <div class="row"><span class="name">Mocca</span><span class="dots"></span><span class="price">C$70</span></div>
+    <div class="row"><span class="name">Hot Latte</span><span class="dots"></span><span class="price">C$80</span></div>
+    <div class="row"><span class="name">Chocolate Caliente</span><span class="dots"></span><span class="price">C$70</span></div>
+    <div class="row"><span class="name">Matcha Latte</span><span class="dots"></span><span class="price">C$70</span></div>
+    <div class="row"><span class="name">Chai Latte</span><span class="dots"></span><span class="price">C$70</span></div>
+    <div class="row"><span class="name">Leche Dorada</span><span class="dots"></span><span class="price">C$70</span></div>
+
+    <div class="grpHead"><h3>Fríos</h3><span class="rule"></span></div>
+    <div class="row"><span class="name">Frappé</span><span class="dots"></span><span class="price">C$90</span></div>
+    <div class="sub">café, vainilla o chocolate</div>
+    <div class="row"><span class="name">Ice Latte</span><span class="dots"></span><span class="price">C$90</span></div>
+    <div class="sub">café, vainilla o chocolate</div>
+  </div>
+
+</div>
+
+<!-- ============================================================= -->
+<!-- HOJA 2 — INTERIOR : Salados · Dulces · Smoothies              -->
+<!-- ============================================================= -->
+<div class="sheet">
+
+  <!-- PANEL: ANTOJOS SALADOS -->
+  <div class="panel">
+    <div class="kicker">para el hambre</div>
+    <div class="secTitle">Antojos Salados</div>
+    <div class="hero salados" style="margin-top:5mm;"></div>
+    <div class="note" style="margin-bottom:5mm;">Todos acompañados con salsa y papas</div>
+
+    <div class="item">
+      <div class="row"><span class="name" style="font-weight:600;font-size:15px;">Sándwiches</span><span class="dots"></span><span class="price">C$150</span></div>
+      <div class="d">pan baguette fresco · proteína a elección · vegetales · queso blanco</div>
+    </div>
+    <div class="item">
+      <div class="row"><span class="name" style="font-weight:600;font-size:15px;">Quesadillas</span><span class="dots"></span><span class="price">C$150</span></div>
+      <div class="d">tortilla de harina · proteína a elección · mozzarella y cheddar · vegetales</div>
+    </div>
+    <div class="item">
+      <div class="row"><span class="name" style="font-weight:600;font-size:15px;">Hot Dog Gourmet</span><span class="dots"></span><span class="price">C$150</span></div>
+      <div class="d">pan para hot dog · salchicha · vegetales · salsas al gusto</div>
+    </div>
+    <div class="item">
+      <div class="t">Omelette de la Casa</div>
+      <div class="d">esponjosa tortilla de huevos frescos, queso derretido y vegetales salteados, con pan tostado artesanal</div>
+    </div>
+  </div>
+
+  <!-- PANEL: ANTOJOS DULCES -->
+  <div class="panel">
+    <div class="kicker">¡yummy!</div>
+    <div class="secTitle">Antojos Dulces</div>
+    <div class="hero dulces" style="margin-top:5mm;"></div>
+
+    <div class="item"><div class="t">Tres Leches</div><div class="d">Bizcocho esponjoso bañado en tres leches y decorado con crema.</div></div>
+    <div class="item"><div class="t">Muffins</div><div class="d">Suaves y esponjosos, en variedad de sabores.</div></div>
+    <div class="item"><div class="t">Donas</div><div class="d">Esponjosas y cubiertas con deliciosos glaseados.</div></div>
+    <div class="item"><div class="t">Galletas</div><div class="d">Crujientes por fuera, suaves por dentro, irresistibles.</div></div>
+    <div class="item"><div class="t">Brownie</div><div class="d">Húmedo, intenso y chocolatudo.</div></div>
+    <div class="item"><div class="t">Queque</div><div class="d">Casero y esponjoso, perfecto para acompañar tu café.</div></div>
+    <div class="item"><div class="t">Crepas</div><div class="d">Delgadas y suaves, rellenas y decoradas a tu gusto.</div></div>
+    <div class="item"><div class="t">Yogurt con Frutas y Granola</div><div class="d">Yogurt natural con frutas frescas y granola crujiente.</div></div>
+    <div class="item"><div class="t">Frutas con o sin Crema</div><div class="d">Frescas, naturales y deliciosas. Tú eliges.</div></div>
+  </div>
+
+  <!-- PANEL: SMOOTHIES & BATIDOS -->
+  <div class="panel">
+    <div class="kicker">fresco &amp; natural</div>
+    <div class="secTitle">Smoothies &amp; Batidos</div>
+    <div class="hero smooth" style="margin-top:5mm;"></div>
+    <div class="note" style="margin-bottom:5mm;">Costo único C$150 · suplemento deportivo disponible</div>
+
+    <div class="grid2">
+      <div><div class="t">Maracumango</div><div class="d">calala · mango · naranja</div></div>
+      <div><div class="t">Beso Banafresa</div><div class="d">fresa · banano · crema de chía · leche</div></div>
+      <div><div class="t">Blue Piña Colada</div><div class="d">piña · banano · leche · espirulina</div></div>
+      <div><div class="t">Rojo Refrescante</div><div class="d">sandía · naranja · granada en polvo</div></div>
+      <div><div class="t">Tropical Puesta del Sol</div><div class="d">mango · piña · fresa · naranja</div></div>
+      <div><div class="t">Isla Verde</div><div class="d">espinaca · piña · banano · jengibre · naranja</div></div>
+      <div><div class="t">Banavena</div><div class="d">banano · avena · crema de maní · linaza · leche</div></div>
+      <div><div class="t">Dulce Pasión</div><div class="d">calala · fresa · naranja</div></div>
+      <div><div class="t">Chocobanano</div><div class="d">banano · chocolate · cocoa · leche</div></div>
+    </div>
+
+    <div class="ribbon">
+      <div class="big">¡DisFruta cada Momento!</div>
+      <div class="sm">Iglesia El Calvario, 2 c. y 20 vrs al sur · León · 7724-5618</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

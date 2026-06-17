@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "menu-design-generation": {
+      "source": "eachlabs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/menu-design-generation/SKILL.md",
+      "computedHash": "71fbcd7e58b9bc8c4c7a91653da7cce5b29a2030d00c75869987d50c25afca40"
+    }
+  }
+}
