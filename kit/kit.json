@@ -1,0 +1,296 @@
+{
+  "brand": "Kalalas Jus & Café",
+  "host": "Hostal Rincón Verde",
+  "groups": [
+    {
+      "id": "kalalas",
+      "title": "Logo Kalalas Jus & Café",
+      "lead": "SVG para imprenta y rótulos (se agranda sin perder calidad). PNG para redes, documentos y WhatsApp.",
+      "items": [
+        {
+          "title": "Principal",
+          "note": "Blanco sobre verde, con fondo.",
+          "tone": "paper",
+          "preview": "logos/kalalas-logo.svg",
+          "files": [
+            {
+              "path": "logos/kalalas-logo.svg",
+              "label": "SVG",
+              "bytes": 53210,
+              "size": "vector"
+            },
+            {
+              "path": "logos/kalalas-logo.png",
+              "label": "PNG",
+              "bytes": 138967,
+              "size": "4096 × 4096"
+            }
+          ]
+        },
+        {
+          "title": "Blanco",
+          "note": "Fondo transparente, para fondos oscuros o fotos.",
+          "tone": "green",
+          "preview": "logos/kalalas-logo-blanco.svg",
+          "files": [
+            {
+              "path": "logos/kalalas-logo-blanco.svg",
+              "label": "SVG",
+              "bytes": 53130,
+              "size": "vector"
+            },
+            {
+              "path": "logos/kalalas-logo-blanco.png",
+              "label": "PNG",
+              "bytes": 160509,
+              "size": "4000 × 4129"
+            }
+          ]
+        },
+        {
+          "title": "Verde",
+          "note": "Fondo transparente, para fondos claros.",
+          "tone": "paper",
+          "preview": "logos/kalalas-logo-verde.svg",
+          "files": [
+            {
+              "path": "logos/kalalas-logo-verde.svg",
+              "label": "SVG",
+              "bytes": 53133,
+              "size": "vector"
+            },
+            {
+              "path": "logos/kalalas-logo-verde.png",
+              "label": "PNG",
+              "bytes": 173585,
+              "size": "4000 × 4129"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hostal",
+      "title": "Logo Hostal Rincón Verde",
+      "lead": "Fondo transparente en todas las versiones.",
+      "items": [
+        {
+          "title": "A color",
+          "note": "Versión principal.",
+          "tone": "paper",
+          "preview": "logos/hostal-rincon-verde.svg",
+          "files": [
+            {
+              "path": "logos/hostal-rincon-verde.svg",
+              "label": "SVG",
+              "bytes": 184529,
+              "size": "vector"
+            },
+            {
+              "path": "logos/hostal-rincon-verde.png",
+              "label": "PNG",
+              "bytes": 782427,
+              "size": "4000 × 2621"
+            }
+          ]
+        },
+        {
+          "title": "Un color",
+          "note": "Para sellos, bordados o una sola tinta.",
+          "tone": "paper",
+          "preview": "logos/hostal-rincon-verde-un-color.svg",
+          "files": [
+            {
+              "path": "logos/hostal-rincon-verde-un-color.svg",
+              "label": "SVG",
+              "bytes": 65309,
+              "size": "vector"
+            },
+            {
+              "path": "logos/hostal-rincon-verde-un-color.png",
+              "label": "PNG",
+              "bytes": 173849,
+              "size": "4000 × 2621"
+            }
+          ]
+        },
+        {
+          "title": "Blanco",
+          "note": "Para fondos oscuros o fotos.",
+          "tone": "green",
+          "preview": "logos/hostal-rincon-verde-blanco.svg",
+          "files": [
+            {
+              "path": "logos/hostal-rincon-verde-blanco.svg",
+              "label": "SVG",
+              "bytes": 65306,
+              "size": "vector"
+            },
+            {
+              "path": "logos/hostal-rincon-verde-blanco.png",
+              "label": "PNG",
+              "bytes": 157516,
+              "size": "4000 × 2621"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redes",
+      "title": "Redes sociales",
+      "lead": "Listos para subir. Los que llevan QR abren el menú digital.",
+      "items": [
+        {
+          "title": "Foto de perfil",
+          "note": "Facebook, Instagram, TikTok, WhatsApp.",
+          "tone": "paper",
+          "preview": "social/perfil-1080.png",
+          "files": [
+            {
+              "path": "social/perfil-1080.png",
+              "label": "PNG",
+              "bytes": 22697,
+              "size": "1080 × 1080"
+            }
+          ]
+        },
+        {
+          "title": "Portada de Facebook",
+          "note": "También sirve para encabezados.",
+          "tone": "paper",
+          "preview": "social/portada-facebook-1640x624.png",
+          "files": [
+            {
+              "path": "social/portada-facebook-1640x624.png",
+              "label": "PNG",
+              "bytes": 53336,
+              "size": "1640 × 624"
+            }
+          ]
+        },
+        {
+          "title": "Publicación del menú",
+          "note": "Cuadrada, con QR.",
+          "tone": "paper",
+          "preview": "social/post-menu-1080.png",
+          "files": [
+            {
+              "path": "social/post-menu-1080.png",
+              "label": "PNG",
+              "bytes": 66487,
+              "size": "1080 × 1080"
+            }
+          ]
+        },
+        {
+          "title": "Historia del menú",
+          "note": "Vertical, con QR.",
+          "tone": "paper",
+          "preview": "social/historia-menu-1080x1920.png",
+          "files": [
+            {
+              "path": "social/historia-menu-1080x1920.png",
+              "label": "PNG",
+              "bytes": 72726,
+              "size": "1080 × 1920"
+            }
+          ]
+        },
+        {
+          "title": "Plantilla para publicaciones",
+          "note": "Poné tu foto o texto arriba de la franja.",
+          "tone": "paper",
+          "preview": "social/plantilla-post-1080.png",
+          "files": [
+            {
+              "path": "social/plantilla-post-1080.png",
+              "label": "PNG",
+              "bytes": 29531,
+              "size": "1080 × 1080"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impresion",
+      "title": "Impresión",
+      "lead": "Imprimir al 100%, sin \"ajustar a la página\".",
+      "items": [
+        {
+          "title": "Cartel QR para mesa o mostrador",
+          "note": "A5 o A6. El PNG es para mandarlo por WhatsApp a la imprenta.",
+          "tone": "paper",
+          "preview": "print/cartel-qr.png",
+          "files": [
+            {
+              "path": "print/cartel-qr-a5.pdf",
+              "label": "PDF A5",
+              "bytes": 131398,
+              "size": "A5 · 148 × 210 mm"
+            },
+            {
+              "path": "print/cartel-qr-a6.pdf",
+              "label": "PDF A6",
+              "bytes": 132509,
+              "size": "A6 · 105 × 148 mm"
+            },
+            {
+              "path": "print/cartel-qr.png",
+              "label": "PNG",
+              "bytes": 139171,
+              "size": "1748 × 2480 · 300 ppp"
+            }
+          ]
+        },
+        {
+          "title": "Código QR del menú",
+          "note": "Abre burzumumbra.github.io/kalalas-menu",
+          "tone": "paper",
+          "preview": "print/qr-menu.svg",
+          "files": [
+            {
+              "path": "print/qr-menu.svg",
+              "label": "SVG",
+              "bytes": 5096,
+              "size": "vector"
+            },
+            {
+              "path": "print/qr-menu.png",
+              "label": "PNG",
+              "bytes": 21759,
+              "size": "2000 × 2000"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "colors": [
+    {
+      "name": "Verde Kalalas",
+      "hex": "#31610D"
+    },
+    {
+      "name": "Verde profundo",
+      "hex": "#1E3D08"
+    },
+    {
+      "name": "Lima",
+      "hex": "#E3F08A"
+    },
+    {
+      "name": "Hoja clara",
+      "hex": "#EEF4D8"
+    },
+    {
+      "name": "Papel",
+      "hex": "#FBFCF6"
+    },
+    {
+      "name": "Tinta",
+      "hex": "#1E2A14"
+    }
+  ]
+}

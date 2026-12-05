@@ -31,6 +31,18 @@ Abrí http://localhost:8080 en el navegador (o en tu teléfono en la misma red).
 - **Imprimir / PDF** abre el diálogo de impresión del navegador: destino "Guardar como PDF", A4 horizontal, sin márgenes, escala 100%, gráficos de fondo activados.
 - Quien tenga el token puede modificar el repositorio: no compartirlo, y ponerle fecha de vencimiento.
 
+## Kit de marca
+
+<https://burzumumbra.github.io/kalalas-menu/kit/> — página pública para descargar los logos (SVG y PNG), imágenes para redes sociales, el cartel con QR y el QR suelto, más los colores y tipografías. Incluye un `.zip` con todo.
+
+Los archivos viven en `kit/` y se generan con:
+
+```bash
+npm run kit
+```
+
+El comando vuelve a trazar los dos logos en vectorial a partir de los originales de baja resolución (`scripts/logo-src/`), arma las piezas con los datos de `menu.json` (dirección, teléfono, eslogan) y actualiza los logos que usa el sitio en `assets/`. Hay que correrlo de nuevo y hacer commit si cambian esos datos.
+
 ## Editor del menú impreso (local)
 
 Editor que corre en tu computadora: agregás, editás y quitás productos, secciones, fotos y textos, con vista previa del trifold, y genera el PDF listo para imprimir.

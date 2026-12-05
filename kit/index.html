@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#31610D">
+<meta name="description" content="Logos, imágenes para redes sociales y archivos para imprimir de Kalalas Jus & Café.">
+<title>Kit de marca — Kalalas Jus & Café</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{
+    --brand:#31610D; --brand-deep:#1E3D08; --lime:#E3F08A; --tint:#EEF4D8; --paper:#FBFCF6;
+    --bg:#F4F7EA; --card:#FFFFFF; --ink:#1E2A14; --ink-soft:#56604B; --kicker:#5B7A1E; --hair:#D5DDC6;
+    --sans:Poppins,system-ui,sans-serif; --serif:'DM Serif Display',Georgia,serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;}
+  a{color:var(--brand);}
+  :focus-visible{outline:3px solid var(--kicker);outline-offset:2px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px;}
+
+  .top{background:var(--brand);color:#fff;border-radius:0 0 32px 32px;padding:40px 0 44px;}
+  .top .wrap{display:flex;flex-direction:column;gap:10px;}
+  .top .kicker{color:var(--lime);}
+  .top h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.05;text-wrap:balance;}
+  .top p{margin:0;max-width:60ch;}
+  .top .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+  .kicker{margin:0;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--kicker);}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;
+    border:1.5px solid var(--brand);background:var(--card);color:var(--brand);font:600 14px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;}
+  .btn:hover{background:var(--tint);}
+  .btn small{font-weight:400;font-size:12px;color:var(--ink-soft);}
+  .btn.lime{background:var(--lime);border-color:var(--lime);color:var(--brand-deep);}
+  .btn.lime:hover{background:#EDF6A8;}
+  .btn.ghost{background:transparent;border-color:rgb(255 255 255 / .6);color:#fff;}
+  .btn.ghost:hover{background:rgb(255 255 255 / .12);}
+
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;}
+  nav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
+  nav .wrap::-webkit-scrollbar{display:none;}
+  nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);
+    border:1.5px solid var(--brand);color:var(--brand);font-size:14px;font-weight:600;text-decoration:none;}
+
+  section{padding:28px 0 8px;scroll-margin-top:64px;}
+  section h2{margin:0;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;color:var(--brand);}
+  section .lead{margin:6px 0 18px;color:var(--ink-soft);max-width:70ch;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+  .item{background:var(--card);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .preview{border-radius:14px;height:220px;display:grid;place-items:center;padding:18px;overflow:hidden;}
+  .preview.paper{background:var(--bg);}
+  .preview.green{background:var(--brand);}
+  .preview img{max-width:100%;max-height:184px;width:auto;height:auto;display:block;border-radius:6px;}
+  .item h3{margin:0;font-size:16px;font-weight:600;}
+  .item p{margin:2px 0 0;font-size:13px;color:var(--ink-soft);}
+  .files{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;}
+  .files .btn{flex:1 1 auto;min-height:44px;padding:4px 14px;flex-direction:column;gap:0;line-height:1.25;}
+
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+  .swatch{background:var(--card);border:0;border-radius:18px;padding:10px;text-align:left;font:inherit;color:inherit;cursor:pointer;}
+  .swatch i{display:block;height:72px;border-radius:10px;border:1px solid var(--hair);}
+  .swatch b{display:block;margin-top:8px;font-size:14px;font-weight:600;}
+  .swatch span{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .fonts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+  .font{background:var(--card);border-radius:24px;padding:20px;}
+  .font .sample{margin:0 0 6px;font-size:34px;line-height:1.1;color:var(--brand);}
+  .font p{margin:0;font-size:13px;color:var(--ink-soft);}
+
+  footer{margin-top:36px;padding:24px 0 calc(32px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink-soft);}
+  .error{padding:16px;background:var(--card);border-radius:16px;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Kit de marca</p>
+    <h1 id="title">Kalalas Jus & Café</h1>
+    <p>Logos, imágenes para redes sociales y archivos listos para imprimir. Tocá un botón para descargar.</p>
+    <div class="actions">
+      <a class="btn lime" id="zip" href="kalalas-kit.zip" download hidden>Descargar todo (.zip)</a>
+      <a class="btn ghost" href="../kalalas-menu-print.html">Menú impreso (trifold)</a>
+      <a class="btn ghost" href="../">Menú digital</a>
+    </div>
+  </div>
+</header>
+<nav aria-label="Secciones del kit"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="kit" aria-live="polite"></main>
+<footer><div class="wrap">Para rótulos, uniformes o imprenta pedí siempre el archivo SVG: no pierde calidad al agrandarlo.</div></footer>
+
+<script>
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safe = (p) => (/^(logos|social|print)\/[\w.-]+\.(svg|png|pdf)$/.test(p ?? '') ? p : '');
+  const weight = (bytes) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+
+  const fileBtn = (f) => {
+    const path = safe(f.path);
+    if (!path) return '';
+    const detail = [f.size === 'vector' ? 'vectorial' : f.size, weight(f.bytes)].filter(Boolean).join(' · ');
+    return `<a class="btn" href="${path}" download>${esc(f.label)}<small>${esc(detail)}</small></a>`;
+  };
+  const itemHtml = (it) => `<article class="item">
+      <div class="preview ${it.tone === 'green' ? 'green' : 'paper'}"><img src="${safe(it.preview)}" alt="${esc(it.title)}" loading="lazy"></div>
+      <div><h3>${esc(it.title)}</h3>${it.note ? `<p>${esc(it.note)}</p>` : ''}</div>
+      <div class="files">${it.files.map(fileBtn).join('')}</div>
+    </article>`;
+  const groupHtml = (g) => `<section id="${esc(g.id)}" aria-labelledby="t-${esc(g.id)}">
+      <h2 id="t-${esc(g.id)}">${esc(g.title)}</h2>
+      ${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}
+      <div class="grid">${g.items.map(itemHtml).join('')}</div>
+    </section>`;
+  const colorsHtml = (colors) => `<section id="colores" aria-labelledby="t-colores">
+      <h2 id="t-colores">Colores</h2>
+      <p class="lead">Tocá un color para copiar su código.</p>
+      <div class="swatches">${colors.map((c) => (/^#[0-9A-F]{6}$/i.test(c.hex)
+        ? `<button class="swatch" type="button" data-hex="${c.hex}"><i style="background:${c.hex}"></i><b>${esc(c.name)}</b><span>${c.hex}</span></button>` : '')).join('')}</div>
+    </section>`;
+  const fontsHtml = `<section id="tipografias" aria-labelledby="t-tipografias">
+      <h2 id="t-tipografias">Tipografías</h2>
+      <p class="lead">Las dos son gratuitas en Google Fonts.</p>
+      <div class="fonts">
+        <div class="font"><p class="sample" style="font-family:var(--serif)">DM Serif Display</p><p>Títulos. <a href="https://fonts.google.com/specimen/DM+Serif+Display" rel="noopener">Descargar en Google Fonts</a></p></div>
+        <div class="font"><p class="sample" style="font-weight:600">Poppins</p><p>Textos, precios y subtítulos. <a href="https://fonts.google.com/specimen/Poppins" rel="noopener">Descargar en Google Fonts</a></p></div>
+      </div>
+    </section>`;
+
+  fetch('kit.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((kit) => {
+      document.getElementById('title').textContent = kit.brand;
+      document.title = `Kit de marca — ${kit.brand}`;
+      const links = [...kit.groups.map((g) => [g.id, g.title]), ['colores', 'Colores'], ['tipografias', 'Tipografías']];
+      document.getElementById('nav').innerHTML = links.map(([id, label]) => `<a href="#${esc(id)}">${esc(label)}</a>`).join('');
+      document.getElementById('kit').innerHTML = kit.groups.map(groupHtml).join('') + colorsHtml(kit.colors ?? []) + fontsHtml;
+      document.querySelectorAll('.swatch').forEach((button) => button.addEventListener('click', async () => {
+        const label = button.querySelector('span');
+        try { await navigator.clipboard.writeText(button.dataset.hex); label.textContent = 'Copiado'; }
+        catch { label.textContent = button.dataset.hex; }
+        setTimeout(() => { label.textContent = button.dataset.hex; }, 1400);
+      }));
+    })
+    .catch(() => {
+      document.getElementById('kit').innerHTML = '<p class="error">No pudimos cargar el kit. Revisá tu conexión y recargá la página.</p>';
+    });
+
+  // The zip only exists on the published site (it is made when the site is built).
+  fetch('kalalas-kit.zip', { method: 'HEAD' }).then((r) => { if (r.ok) document.getElementById('zip').hidden = false; }).catch(() => {});
+</script>
+</body>
+</html>
