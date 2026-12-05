@@ -35,6 +35,13 @@ jobs:
           npm ci
           npm run build
 
+      # Print-ready trifold, regenerated from the current menu on every deploy.
+      - name: Trifold PDF
+        continue-on-error: true
+        run: |
+          node scripts/build-pdf.mjs || echo "::warning::El menú no cabe en algún panel del trifold"
+          cp out/kalalas-menu.pdf _site/kalalas-menu.pdf
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 

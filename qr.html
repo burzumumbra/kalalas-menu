@@ -2,155 +2,125 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalalas Jus & Café — Código QR del Menú</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Karla:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#31610D">
+<meta name="description" content="Código QR del menú digital de Kalalas Jus & Café, listo para descargar e imprimir.">
+<title>Kalalas Jus & Café — Código QR del menú</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
-  :root {
-    --accent: oklch(0.68 0.165 52);
-    --accent-deep: oklch(0.58 0.15 52);
-    --green-dark: oklch(0.33 0.055 148);
-    --green: oklch(0.40 0.05 148);
-    --paper: oklch(0.966 0.014 95);
-    --bg: oklch(0.88 0.025 130);
-    --ink-soft: oklch(0.46 0.04 148);
-    --hair: oklch(0.33 0.055 148 / 0.18);
+  :root{
+    --brand:#31610D; --brand-deep:#1E3D08; --lime:#E3F08A; --tint:#EEF4D8;
+    --bg:#F4F7EA; --card:#FFFFFF; --ink:#1E2A14; --ink-soft:#56604B; --kicker:#5B7A1E;
+    --sans:Poppins,system-ui,sans-serif; --serif:'DM Serif Display',Georgia,serif;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Karla, system-ui, sans-serif;
-    background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .card {
-    background: var(--paper);
-    border-radius: 16px;
-    padding: 32px 28px;
-    max-width: 400px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 12px 40px oklch(0.33 0.055 148 / 0.15);
-    border: 1px solid var(--hair);
-  }
-  h1 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 0 0 4px;
-    color: var(--green-dark);
-  }
-  .tagline {
-    font-family: Caveat, cursive;
-    font-size: 1.2rem;
-    color: var(--accent);
-    margin: 0 0 24px;
-  }
-  #qrcode {
-    display: inline-block;
-    padding: 16px;
-    background: #fff;
-    border-radius: 12px;
-    margin-bottom: 20px;
-  }
-  #qrcode img,
-  #qrcode canvas {
-    display: block;
-    margin: 0 auto;
-  }
-  .url {
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-    word-break: break-all;
-    margin-bottom: 20px;
-    line-height: 1.5;
-  }
-  .url a { color: var(--green); }
-  .actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .btn {
-    font-family: Karla, sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    padding: 12px 20px;
-    min-height: 48px;
-    border-radius: 12px;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s, box-shadow 0.2s;
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: var(--paper);
-    box-shadow: 0 4px 14px oklch(0.68 0.165 52 / 0.35);
-  }
-  .btn-primary:hover { background: var(--accent-deep); }
-  .btn-secondary {
-    background: transparent;
-    color: var(--green-dark);
-    border: 1.5px solid var(--hair);
-  }
-  .btn-secondary:hover { background: oklch(0.55 0.10 150 / 0.1); }
-  .hint {
-    font-size: 0.8rem;
-    color: var(--ink-soft);
-    margin-top: 20px;
-    line-height: 1.5;
-  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;}
+  a{color:var(--brand);}
+  :focus-visible{outline:3px solid var(--kicker);outline-offset:2px;}
+  .wrap{max-width:560px;margin:0 auto;}
+
+  .top{background:var(--brand);color:#fff;padding:28px 24px 96px;border-radius:0 0 32px 32px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;}
+  .top img{width:132px;height:132px;display:block;}
+  .top .kicker{margin:6px 0 0;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--lime);}
+  .top h1{margin:0;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;text-wrap:balance;}
+
+  main{padding:0 16px 16px;display:flex;flex-direction:column;gap:16px;}
+  .card{background:var(--card);border-radius:24px;padding:20px;}
+  .qr{margin-top:-72px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+    box-shadow:0 10px 30px rgb(30 61 8 / .12);}
+  .qr img{width:min(100%,300px);height:auto;aspect-ratio:1;display:block;border-radius:12px;}
+  .qr .url{margin:0;font-size:14px;font-weight:500;overflow-wrap:anywhere;}
+  .qr .url a{text-decoration:none;}
+  .qr .url a:hover{text-decoration:underline;}
+
+  h2{margin:0 0 4px;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;color:var(--brand);}
+  .card p{margin:0;font-size:14px;color:var(--ink-soft);}
+  .downloads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+  .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px 14px;border-radius:999px;
+    border:1.5px solid var(--brand);background:var(--card);color:var(--brand);font:600 15px/1.25 var(--sans);text-decoration:none;text-align:center;}
+  .btn:hover{background:var(--tint);}
+  .btn small{font-weight:400;font-size:12px;color:var(--ink-soft);}
+  .btn.primary{background:var(--brand);color:#fff;}
+  .btn.primary:hover{background:var(--brand-deep);}
+  .btn.primary small{color:var(--lime);}
+  .btn.wide{grid-column:1 / -1;}
+
+  .poster{display:flex;gap:16px;align-items:center;}
+  .poster img{width:104px;height:auto;flex:none;border-radius:8px;box-shadow:0 4px 14px rgb(30 61 8 / .16);}
+  .poster .downloads{grid-template-columns:1fr 1fr;}
+
+  .tips{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:6px;}
+  .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:8px 16px calc(28px + env(safe-area-inset-bottom));font-size:14px;font-weight:500;}
+  @media (max-width:330px){.poster{flex-direction:column;align-items:flex-start;}}
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>Kalalas Jus & Café</h1>
-  <p class="tagline">Escaneá para ver el menú</p>
-  <div id="qrcode"></div>
-  <p class="url" id="url-display"></p>
-  <div class="actions">
-    <button class="btn btn-primary" id="download-btn" type="button">Descargar QR (PNG)</button>
-    <a class="btn btn-secondary" href="index.html">Ver menú</a>
-  </div>
-  <p class="hint">Imprimí este código en la mesa, mostrador o menú físico. Los clientes escanean y ven el menú en su teléfono.</p>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/kalalas-logo-jus.png" alt="Kalalas Jus & Café" id="logo" width="132" height="132">
+    <p class="kicker">Menú digital</p>
+    <h1>Escaneá y mirá el menú</h1>
+  </header>
+
+  <main>
+    <section class="card qr" aria-label="Código QR">
+      <img src="kit/print/qr-menu.svg" alt="Código QR que abre el menú digital" width="300" height="300">
+      <p class="url"><a id="url" href="./">burzumumbra.github.io/kalalas-menu</a></p>
+    </section>
+
+    <section class="card" aria-labelledby="t-qr">
+      <h2 id="t-qr">Descargar el código</h2>
+      <p>PNG para redes y WhatsApp. SVG para imprenta: se agranda sin perder calidad.</p>
+      <div class="downloads">
+        <a class="btn primary" href="kit/print/qr-menu.png" download="kalalas-menu-qr.png">PNG<small>2000 × 2000</small></a>
+        <a class="btn" href="kit/print/qr-menu.svg" download="kalalas-menu-qr.svg">SVG<small>vectorial</small></a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="t-cartel">
+      <div class="poster">
+        <img src="kit/print/cartel-qr.png" alt="Vista previa del cartel con QR" width="104" height="148" loading="lazy">
+        <div>
+          <h2 id="t-cartel">Cartel para mesa</h2>
+          <p>Ya armado con el logo y el QR. Imprimir al 100%.</p>
+        </div>
+      </div>
+      <div class="downloads">
+        <a class="btn" href="kit/print/cartel-qr-a5.pdf" download>PDF A5<small>148 × 210 mm</small></a>
+        <a class="btn" href="kit/print/cartel-qr-a6.pdf" download>PDF A6<small>105 × 148 mm</small></a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="t-tips">
+      <h2 id="t-tips">Para que escanee bien</h2>
+      <ul class="tips">
+        <li>Tamaño mínimo impreso: 3 cm de lado.</li>
+        <li>Dejá el borde blanco alrededor del código.</li>
+        <li>No lo estires ni le cambies los colores.</li>
+        <li>Probalo con un teléfono antes de imprimir muchos.</li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="links" aria-label="Más">
+    <a href="./">Ver el menú</a>
+    <a href="kit/">Kit de marca</a>
+    <a href="kalalas-menu.pdf" id="pdf" hidden>Menú trifold (PDF)</a>
+  </nav>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
-(function () {
-  const MENU_URL = 'https://burzumumbra.github.io/kalalas-menu/';
-
-  document.getElementById('url-display').innerHTML =
-    `<a href="${MENU_URL}" target="_blank" rel="noopener">${MENU_URL}</a>`;
-
-  const qr = new QRCode(document.getElementById('qrcode'), {
-    text: MENU_URL,
-    width: 220,
-    height: 220,
-    colorDark: '#2D4A3E',
-    colorLight: '#ffffff',
-    correctLevel: QRCode.CorrectLevel.H
-  });
-
-  document.getElementById('download-btn').addEventListener('click', function () {
-    const canvas = document.querySelector('#qrcode canvas');
-    if (!canvas) return;
-    const link = document.createElement('a');
-    link.download = 'kalala-menu-qr.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-  });
-})();
+  // Shows the address the code opens, taken from the same data as the menu.
+  fetch('menu.json', { cache: 'no-cache' }).then((r) => r.json()).then((data) => {
+    const url = data.brand?.menuUrl;
+    if (!/^https:\/\//.test(url ?? '')) return;
+    const link = document.getElementById('url');
+    link.href = url;
+    link.textContent = url.replace(/^https:\/\//, '').replace(/\/$/, '');
+  }).catch(() => {});
+  fetch('kalalas-menu.pdf', { method: 'HEAD' }).then((r) => { if (r.ok) document.getElementById('pdf').hidden = false; }).catch(() => {});
 </script>
 </body>
 </html>

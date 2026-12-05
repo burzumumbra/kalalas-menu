@@ -80,7 +80,8 @@
     <p>Logos, imágenes para redes sociales y archivos listos para imprimir. Tocá un botón para descargar.</p>
     <div class="actions">
       <a class="btn lime" id="zip" href="kalalas-kit.zip" download hidden>Descargar todo (.zip)</a>
-      <a class="btn ghost" href="../kalalas-menu-print.html">Menú impreso (trifold)</a>
+      <a class="btn ghost" id="pdf" href="../kalalas-menu.pdf" download hidden>Menú trifold (PDF)</a>
+      <a class="btn ghost" href="../kalalas-menu-print.html">Ver trifold</a>
       <a class="btn ghost" href="../">Menú digital</a>
     </div>
   </div>
@@ -146,6 +147,7 @@
     });
 
   // The zip only exists on the published site (it is made when the site is built).
+  fetch('../kalalas-menu.pdf', { method: 'HEAD' }).then((r) => { if (r.ok) document.getElementById('pdf').hidden = false; }).catch(() => {});
   fetch('kalalas-kit.zip', { method: 'HEAD' }).then((r) => { if (r.ok) document.getElementById('zip').hidden = false; }).catch(() => {});
 </script>
 </body>

@@ -376,7 +376,7 @@ function App() {
 
   const onSave = async () => {
     setBusy('save');
-    try { if (await save()) setNotice({ kind: 'ok', lines: [HOSTED ? 'Publicado. El menú digital se actualiza en 1 o 2 minutos.' : 'Cambios guardados en menu.json.'] }); }
+    try { if (await save()) setNotice({ kind: 'ok', lines: [HOSTED ? 'Publicado. El menú digital y el PDF del trifold se actualizan en 1 o 2 minutos.' : 'Cambios guardados en menu.json.'] }); }
     catch (err) { fail((err as Error).message); }
     finally { setBusy(''); }
   };
