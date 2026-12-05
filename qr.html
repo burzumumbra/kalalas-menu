@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#31610D">
-<meta name="description" content="Código QR del menú digital de Kalalas Jus & Café, listo para descargar e imprimir.">
+<meta name="description" content="Código QR del menú digital de Kalalas Jus & Café, escaneá para ver el menú.">
 <title>Kalalas Jus & Café — Código QR del menú</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -26,34 +26,15 @@
   .top .kicker{margin:6px 0 0;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--lime);}
   .top h1{margin:0;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;text-wrap:balance;}
 
-  main{padding:0 16px 16px;display:flex;flex-direction:column;gap:16px;}
+  main{padding:0 16px calc(32px + env(safe-area-inset-bottom));}
   .card{background:var(--card);border-radius:24px;padding:20px;}
   .qr{margin-top:-72px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
     box-shadow:0 10px 30px rgb(30 61 8 / .12);}
-  .qr img{width:min(100%,300px);height:auto;aspect-ratio:1;display:block;border-radius:12px;}
+  .qr img{width:min(100%,420px);height:auto;aspect-ratio:1;display:block;border-radius:12px;}
   .qr .url{margin:0;font-size:14px;font-weight:500;overflow-wrap:anywhere;}
   .qr .url a{text-decoration:none;}
   .qr .url a:hover{text-decoration:underline;}
 
-  h2{margin:0 0 4px;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;color:var(--brand);}
-  .card p{margin:0;font-size:14px;color:var(--ink-soft);}
-  .downloads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
-  .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px 14px;border-radius:999px;
-    border:1.5px solid var(--brand);background:var(--card);color:var(--brand);font:600 15px/1.25 var(--sans);text-decoration:none;text-align:center;}
-  .btn:hover{background:var(--tint);}
-  .btn small{font-weight:400;font-size:12px;color:var(--ink-soft);}
-  .btn.primary{background:var(--brand);color:#fff;}
-  .btn.primary:hover{background:var(--brand-deep);}
-  .btn.primary small{color:var(--lime);}
-  .btn.wide{grid-column:1 / -1;}
-
-  .poster{display:flex;gap:16px;align-items:center;}
-  .poster img{width:104px;height:auto;flex:none;border-radius:8px;box-shadow:0 4px 14px rgb(30 61 8 / .16);}
-  .poster .downloads{grid-template-columns:1fr 1fr;}
-
-  .tips{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:6px;}
-  .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:8px 16px calc(28px + env(safe-area-inset-bottom));font-size:14px;font-weight:500;}
-  @media (max-width:330px){.poster{flex-direction:column;align-items:flex-start;}}
 </style>
 </head>
 <body>
@@ -66,49 +47,11 @@
 
   <main>
     <section class="card qr" aria-label="Código QR">
-      <img src="kit/print/qr-menu.svg" alt="Código QR que abre el menú digital" width="300" height="300">
+      <img src="kit/print/qr-menu.svg" alt="Código QR que abre el menú digital" width="420" height="420">
       <p class="url"><a id="url" href="./">burzumumbra.github.io/kalalas-menu</a></p>
-    </section>
-
-    <section class="card" aria-labelledby="t-qr">
-      <h2 id="t-qr">Descargar el código</h2>
-      <p>PNG para redes y WhatsApp. SVG para imprenta: se agranda sin perder calidad.</p>
-      <div class="downloads">
-        <a class="btn primary" href="kit/print/qr-menu.png" download="kalalas-menu-qr.png">PNG<small>2000 × 2000</small></a>
-        <a class="btn" href="kit/print/qr-menu.svg" download="kalalas-menu-qr.svg">SVG<small>vectorial</small></a>
-      </div>
-    </section>
-
-    <section class="card" aria-labelledby="t-cartel">
-      <div class="poster">
-        <img src="kit/print/cartel-qr.png" alt="Vista previa del cartel con QR" width="104" height="148" loading="lazy">
-        <div>
-          <h2 id="t-cartel">Cartel para mesa</h2>
-          <p>Ya armado con el logo y el QR. Imprimir al 100%.</p>
-        </div>
-      </div>
-      <div class="downloads">
-        <a class="btn" href="kit/print/cartel-qr-a5.pdf" download>PDF A5<small>148 × 210 mm</small></a>
-        <a class="btn" href="kit/print/cartel-qr-a6.pdf" download>PDF A6<small>105 × 148 mm</small></a>
-      </div>
-    </section>
-
-    <section class="card" aria-labelledby="t-tips">
-      <h2 id="t-tips">Para que escanee bien</h2>
-      <ul class="tips">
-        <li>Tamaño mínimo impreso: 3 cm de lado.</li>
-        <li>Dejá el borde blanco alrededor del código.</li>
-        <li>No lo estires ni le cambies los colores.</li>
-        <li>Probalo con un teléfono antes de imprimir muchos.</li>
-      </ul>
     </section>
   </main>
 
-  <nav class="links" aria-label="Más">
-    <a href="./">Ver el menú</a>
-    <a href="kit/">Kit de marca</a>
-    <a href="kalalas-menu.pdf" id="pdf" hidden>Menú trifold (PDF)</a>
-  </nav>
 </div>
 
 <script>
@@ -120,7 +63,6 @@
     link.href = url;
     link.textContent = url.replace(/^https:\/\//, '').replace(/\/$/, '');
   }).catch(() => {});
-  fetch('kalalas-menu.pdf', { method: 'HEAD' }).then((r) => { if (r.ok) document.getElementById('pdf').hidden = false; }).catch(() => {});
 </script>
 </body>
 </html>

@@ -57,6 +57,9 @@
   .files{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;}
   .files .btn{flex:1 1 auto;min-height:44px;padding:4px 14px;flex-direction:column;gap:0;line-height:1.25;}
 
+  .tips{background:var(--card);border-radius:24px;padding:18px 20px;margin-top:16px;}
+  .tips h3{margin:0 0 8px;font-size:16px;font-weight:600;}
+  .tips ul{margin:0;padding-left:20px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:4px;}
   .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
   .swatch{background:var(--card);border:0;border-radius:18px;padding:10px;text-align:left;font:inherit;color:inherit;cursor:pointer;}
   .swatch i{display:block;height:72px;border-radius:10px;border:1px solid var(--hair);}
@@ -111,7 +114,14 @@
       <h2 id="t-${esc(g.id)}">${esc(g.title)}</h2>
       ${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}
       <div class="grid">${g.items.map(itemHtml).join('')}</div>
+      ${g.id === 'impresion' ? tipsHtml : ''}
     </section>`;
+  const tipsHtml = `<div class="tips"><h3>Para que el QR escanee bien</h3><ul>
+      <li>Tamaño mínimo impreso: 3 cm de lado.</li>
+      <li>Dejá el borde blanco alrededor del código.</li>
+      <li>No lo estires ni le cambies los colores.</li>
+      <li>Probalo con un teléfono antes de imprimir muchos.</li>
+    </ul></div>`;
   const colorsHtml = (colors) => `<section id="colores" aria-labelledby="t-colores">
       <h2 id="t-colores">Colores</h2>
       <p class="lead">Tocá un color para copiar su código.</p>
