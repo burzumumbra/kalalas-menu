@@ -116,7 +116,8 @@ try {
   }
 
   // Files the menu pages load (same paths as before, so menu.json does not change).
-  await writeFile(`${ROOT}/assets/kalalas-logo-jus.png`, await png(K.square({ attrs: sized(1200, 1200) }), 1200, 1200));
+  // Transparent, so it sits on the green of the pages and the PDF without a visible square.
+  await writeFile(`${ROOT}/assets/kalalas-logo-jus.png`, await png(K.square({ background: '', attrs: sized(1200, 1200) }), 1200, 1200, { transparent: true }));
   const siteH = Math.round(1400 * H.height / H.width);
   await writeFile(`${ROOT}/assets/hostal-rincon-verde.png`, await png(H.colour(sized(1400, siteH)), 1400, siteH, { transparent: true }));
 

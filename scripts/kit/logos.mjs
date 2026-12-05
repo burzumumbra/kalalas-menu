@@ -79,7 +79,7 @@ export async function kalalasLogo(page, root) {
     height: tight[3],
     /** The logo as designed: artwork on a square of `background`. */
     square: ({ fill = '#fff', background = GREEN, attrs = '' } = {}) => (
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"${label}${attrs}><rect width="${size}" height="${size}" fill="${background}"/><g fill="${fill}" transform="translate(${dx} ${dy})">${shapes}</g></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"${label}${attrs}>${background ? `<rect width="${size}" height="${size}" fill="${background}"/>` : ''}<g fill="${fill}" transform="translate(${dx} ${dy})">${shapes}</g></svg>`
     ),
     /** Artwork only, transparent background, trimmed. */
     mark: ({ fill = '#fff', attrs = '' } = {}) => (
