@@ -1,6 +1,6 @@
-# Kalala Juice & Café — Menú
+# Kalalas Jus & Café — Menú
 
-Menú digital compartible por código QR y menú impreso trifold para Kalala Juice & Café (León, Nicaragua).
+Menú digital compartible por código QR y menú impreso trifold para Kalalas Jus & Café (León, Nicaragua).
 
 ## Enlaces
 
@@ -8,7 +8,7 @@ Menú digital compartible por código QR y menú impreso trifold para Kalala Jui
 |---------|-----|
 | **Menú móvil (QR)** | https://burzumumbra.github.io/kalalas-menu/ |
 | **Página del QR** | https://burzumumbra.github.io/kalalas-menu/qr.html |
-| **Menú impreso** | Abrir `kalalas-menu-print.html` en el navegador |
+| **Menú impreso** | `npm run dev` → editor y PDF (ver abajo) |
 
 ## Vista previa local
 
@@ -21,13 +21,29 @@ python3 -m http.server 8080
 
 Abrí http://localhost:8080 en el navegador (o en tu teléfono en la misma red).
 
-## Editar el menú
+## Editor del menú impreso (local)
 
-1. Editá [`menu.json`](menu.json) — precios, nombres, descripciones y secciones.
-2. Hacé commit y push a `main`.
-3. GitHub Pages se actualiza automáticamente en unos minutos.
+Editor que corre en tu computadora: agregás, editás y quitás productos, secciones, fotos y textos, con vista previa del trifold, y genera el PDF listo para imprimir.
 
-No hace falta tocar `index.html` para cambios de contenido.
+Requisitos: [Node.js](https://nodejs.org) 20 o superior y Google Chrome instalado.
+
+```bash
+npm install   # solo la primera vez
+npm run dev   # abre http://127.0.0.1:5173/editor/
+```
+
+1. **Secciones y productos:** nombre, precio, descripción y nota de cada producto; orden con ↑ ↓; grupos opcionales (ej. Calientes / Fríos); foto y panel del trifold de cada sección.
+2. **Textos y contacto:** nombre, eslogan, logo, dirección, teléfono, redes, QR y cinta verde.
+3. **Guardar** escribe los cambios en `menu.json` (la versión anterior queda en `menu.backup.json`).
+4. **Generar PDF** crea y descarga `out/kalalas-menu.pdf`.
+
+Si un panel se llena, el editor achica la letra y la foto automáticamente; si aun así no cabe, lo marca en rojo: quitá texto o mové una sección a otro panel.
+
+Sin abrir el editor, `npm run pdf` genera el PDF desde `menu.json`.
+
+### Publicar cambios en el menú móvil
+
+`menu.json` es el mismo archivo que usa el menú móvil. Hacé commit y push a `main` y GitHub Pages se actualiza en unos minutos. No hace falta tocar `index.html` para cambios de contenido.
 
 ## Código QR
 
@@ -39,24 +55,30 @@ El menú impreso (`kalalas-menu-print.html`) ya incluye el QR en el panel de con
 
 ## Imprimir el trifold
 
-1. Abrí `kalalas-menu-print.html` en Chrome o Safari.
+1. Generá el PDF con el editor (o `npm run pdf`) y abrilo.
 2. Imprimir **doble cara (dúplex)**, tamaño **A4 horizontal**, escala **100%**.
 3. Voltear por el **borde corto**.
 4. Doblar en 3 por las líneas guía.
 
-**Hoja 1 (afuera):** Portada · Contacto · Cafés  
-**Hoja 2 (adentro):** Salados · Dulces · Smoothies
+**Hoja 1 (afuera):** Panel 1 (solapa) · Contacto · Portada  
+**Hoja 2 (adentro):** Paneles 2 · 3 · 4
 
 ## Estructura del proyecto
 
 ```
 index.html              → Menú móvil (destino del QR)
-menu.json               → Datos del menú (editar aquí)
+menu.json               → Datos del menú (los escribe el editor)
 qr.html                 → Generar / descargar QR
-kalalas-menu-print.html → Menú trifold A4 para imprimir
+kalalas-menu-print.html → Menú trifold A4 (se arma desde menu.json)
+render/print.js         → Dibuja el trifold y ajusta cada panel
+editor/                 → Editor local (interfaz + API local)
+scripts/build-pdf.mjs   → Genera el PDF con Chrome
 assets/
-  kalalas-logo.png
+  kalalas-logo-jus.png  → Logo del cafetín
+  hostal-rincon-verde.png → Logo del hostal
   qr-menu.png
+  fonts/                → Tipografías del impreso
+  uploads/              → Fotos subidas desde el editor
 ```
 
 ## Despliegue (GitHub Pages)
