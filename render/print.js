@@ -9,10 +9,15 @@ export function esc(value) {
   ));
 }
 
+// Editor preview only: photos picked in the browser but not published yet (path -> blob: URL).
+let overrides = {};
+
 // Only project-relative image paths are allowed into the page.
 function safePath(path) {
   const p = String(path ?? '').trim();
   if (!p || p.includes('..') || !/^[\w\-./ ]+\.(png|jpe?g|webp)$/i.test(p)) return '';
+  const local = overrides[p];
+  if (typeof local === 'string' && local.startsWith(`blob:${location.origin}/`)) return local;
   return encodeURI(p);
 }
 
@@ -183,8 +188,9 @@ function loadImage(src) {
 }
 
 /** Render into `root`, wait for fonts + images, fit panels. Resolves with overflowing panel indexes. */
-export async function mount(menu, root) {
+export async function mount(menu, root, images = {}) {
   window.__menuReady = false;
+  overrides = images ?? {};
   root.innerHTML = renderSheets(menu);
   const heroes = (menu.sections ?? []).map((s) => safePath(s.image)).filter(Boolean);
   const imgs = [...root.querySelectorAll('img')].map((img) => (

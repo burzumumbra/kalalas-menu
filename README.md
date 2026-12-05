@@ -21,6 +21,16 @@ python3 -m http.server 8080
 
 Abrí http://localhost:8080 en el navegador (o en tu teléfono en la misma red).
 
+## Editor en línea (GitHub Pages)
+
+<https://burzumumbra.github.io/kalalas-menu/editor/> — el mismo editor, sin instalar nada.
+
+- Se puede editar y ver la vista previa sin conectar.
+- Para **Publicar** hace falta un token de GitHub (fine-grained) con acceso solo a este repositorio y permiso **Contents: Read and write**. Se pega una vez en el editor y queda guardado en ese navegador ("Olvidar token" lo borra).
+- **Publicar** crea un commit con `menu.json` y las fotos nuevas; el sitio se actualiza solo en 1–2 minutos.
+- **Imprimir / PDF** abre el diálogo de impresión del navegador: destino "Guardar como PDF", A4 horizontal, sin márgenes, escala 100%, gráficos de fondo activados.
+- Quien tenga el token puede modificar el repositorio: no compartirlo, y ponerle fecha de vencimiento.
+
 ## Editor del menú impreso (local)
 
 Editor que corre en tu computadora: agregás, editás y quitás productos, secciones, fotos y textos, con vista previa del trifold, y genera el PDF listo para imprimir.

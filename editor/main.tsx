@@ -2,8 +2,10 @@ import { render } from 'preact';
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import type { Group, Item, Menu, Section } from './schema';
 import { PANEL_COUNT, validateMenu } from './schema';
+import { HOSTED, REPO, checkToken, clearToken, getToken, imageOverrides, imageUrl, loadMenu, saveMenu, setToken, uploadImage } from './store';
 
-const PRINT_URL = '/kalalas-menu-print.html?preview=1';
+const PRINT_URL = '../kalalas-menu-print.html?preview=1';
+let printFrame: HTMLIFrameElement | null = null; // the preview, which is also what gets printed when hosted
 const PANEL_LABELS = ['Panel 1 · Hoja 1 (solapa)', 'Panel 2 · Hoja 2 (adentro)', 'Panel 3 · Hoja 2 (adentro)', 'Panel 4 · Hoja 2 (adentro)'];
 
 const newId = () => crypto.randomUUID().slice(0, 8);
@@ -55,11 +57,7 @@ async function prepareImage(file: File, maxWidth: number): Promise<Blob> {
 
 async function upload(file: File, name: string, maxWidth: number): Promise<string> {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('Formato no soportado. Usá JPG, PNG o WebP.');
-  const blob = await prepareImage(file, maxWidth);
-  const res = await fetch(`/api/upload?name=${encodeURIComponent(name)}`, { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob });
-  const body = await res.json();
-  if (!res.ok) throw new Error(body.errors?.join(' ') ?? 'No se pudo subir la foto');
-  return body.path;
+  return uploadImage(await prepareImage(file, maxWidth), name);
 }
 
 type Update = (fn: (menu: Menu) => void) => void;
@@ -91,7 +89,7 @@ function Photo(props: { label: string; path?: string; name: string; maxWidth: nu
     <div class="field">
       <span>{props.label}</span>
       <div class="photo">
-        <div class={`thumb${props.logo ? ' logo' : ''}`} style={props.path ? { backgroundImage: `url("/${encodeURI(props.path)}")` } : undefined} />
+        <div class={`thumb${props.logo ? ' logo' : ''}`} style={props.path ? { backgroundImage: `url("${imageUrl(props.path)}")` } : undefined} />
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={pick} />
         <button class="btn small" disabled={busy} onClick={() => input.current?.click()}>{busy ? 'Subiendo…' : props.path ? 'Cambiar' : 'Subir foto'}</button>
         {props.path && (!props.logo || props.removable) && <button class="btn small danger" onClick={() => props.onChange('')}>Quitar</button>}
@@ -265,6 +263,7 @@ function Preview(props: { menu: Menu; onFit: (overflow: number[]) => void }) {
   latest.current = props.menu;
 
   useEffect(() => {
+    printFrame = frame.current;
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
       if (e.data?.type === 'ready') setReady(true);
@@ -276,7 +275,7 @@ function Preview(props: { menu: Menu; onFit: (overflow: number[]) => void }) {
 
   useEffect(() => {
     if (!ready) return;
-    const timer = setTimeout(() => frame.current?.contentWindow?.postMessage({ type: 'menu', menu: latest.current }, location.origin), 120);
+    const timer = setTimeout(() => frame.current?.contentWindow?.postMessage({ type: 'menu', menu: latest.current, images: imageOverrides() }, location.origin), 120);
     return () => clearTimeout(timer);
   }, [ready, props.menu]);
 
@@ -307,12 +306,46 @@ function App() {
 
   const fail = (lines: string[] | string) => setNotice({ kind: 'error', lines: Array.isArray(lines) ? lines : [lines] });
 
+  const [connected, setConnected] = useState(() => HOSTED && !!getToken());
+  const [tokenDraft, setTokenDraft] = useState('');
+
   useEffect(() => {
-    fetch('/api/menu').then(async (res) => {
-      if (!res.ok) throw new Error('No se pudo leer menu.json');
-      setMenu(normalize(await res.json()));
-    }).catch((err) => fail(err.message));
+    (async () => {
+      try { setMenu(normalize(await loadMenu())); }
+      catch (err) {
+        if (!HOSTED || !getToken()) { fail((err as Error).message); return; }
+        // Stored token no longer works: fall back to the published menu and ask for a new one.
+        clearToken();
+        setConnected(false);
+        try { setMenu(normalize(await loadMenu())); fail((err as Error).message); }
+        catch (err2) { fail((err2 as Error).message); }
+      }
+    })();
   }, []);
+
+  const connect = async (e: Event) => {
+    e.preventDefault();
+    const token = tokenDraft.trim();
+    if (!token) return;
+    setBusy('save');
+    try {
+      setToken(token);
+      await checkToken();
+      if (!dirty) setMenu(normalize(await loadMenu()));
+      setConnected(true);
+      setTokenDraft('');
+      setNotice({ kind: 'ok', lines: ['Editor conectado. Ya podés publicar cambios.'] });
+    } catch (err) {
+      clearToken();
+      fail((err as Error).message);
+    } finally { setBusy(''); }
+  };
+
+  const disconnect = () => {
+    if (!confirm('¿Olvidar el token en este navegador? Para publicar vas a tener que pegarlo otra vez.')) return;
+    clearToken();
+    setConnected(false);
+  };
 
   useEffect(() => {
     if (!dirty) return;
@@ -336,20 +369,27 @@ function App() {
     if (!menu) return false;
     const errors = validateMenu(menu);
     if (errors.length) { fail(errors); return false; }
-    const res = await fetch('/api/menu', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(menu) });
-    if (!res.ok) { fail((await res.json()).errors ?? ['No se pudo guardar']); return false; }
+    await saveMenu(menu);
     setDirty(false);
     return true;
   };
 
   const onSave = async () => {
     setBusy('save');
-    try { if (await save()) setNotice({ kind: 'ok', lines: ['Cambios guardados en menu.json.'] }); }
+    try { if (await save()) setNotice({ kind: 'ok', lines: [HOSTED ? 'Publicado. El menú digital se actualiza en 1 o 2 minutos.' : 'Cambios guardados en menu.json.'] }); }
     catch (err) { fail((err as Error).message); }
     finally { setBusy(''); }
   };
 
   const onPdf = async () => {
+    if (HOSTED) {
+      // No server here: the browser prints the preview. "Guardar como PDF" in the print dialog gives the file.
+      if (overflow.length) fail(`El contenido no cabe en el panel ${overflow.map((i) => i + 1).join(', ')}: se va a ver cortado.`);
+      else setNotice({ kind: 'ok', lines: ['En el diálogo: destino "Guardar como PDF", A4 horizontal, márgenes "Ninguno", escala 100%, gráficos de fondo activados. Al imprimir: doble cara, voltear por el borde corto.'] });
+      printFrame?.contentWindow?.focus();
+      printFrame?.contentWindow?.print();
+      return;
+    }
     setBusy('pdf');
     try {
       if (dirty && !(await save())) return;
@@ -385,9 +425,11 @@ function App() {
     <div class="app">
       <div class="topbar">
         <h1>{menu.brand.nameShort || 'Menú'} · Editor de menú impreso</h1>
-        <span class={`status${dirty ? ' dirty' : ''}`} role="status">{dirty ? '● Cambios sin guardar' : 'Todo guardado'}</span>
-        <button class="btn primary" disabled={!dirty || !!busy} onClick={onSave}>{busy === 'save' ? 'Guardando…' : 'Guardar'}</button>
-        <button class="btn accent" disabled={!!busy} onClick={onPdf}>{busy === 'pdf' ? 'Generando…' : 'Generar PDF'}</button>
+        <span class={`status${dirty ? ' dirty' : ''}`} role="status">{dirty ? (HOSTED ? '● Cambios sin publicar' : '● Cambios sin guardar') : (HOSTED ? 'Sin cambios pendientes' : 'Todo guardado')}</span>
+        {HOSTED
+          ? <button class="btn primary" disabled={!dirty || !!busy || !connected} title={connected ? undefined : 'Conectá el editor con un token para publicar'} onClick={onSave}>{busy === 'save' ? 'Publicando…' : 'Publicar'}</button>
+          : <button class="btn primary" disabled={!dirty || !!busy} onClick={onSave}>{busy === 'save' ? 'Guardando…' : 'Guardar'}</button>}
+        <button class="btn accent" disabled={!!busy} onClick={onPdf}>{HOSTED ? 'Imprimir / PDF' : busy === 'pdf' ? 'Generando…' : 'Generar PDF'}</button>
       </div>
       <div class="main">
         <div class="side">
@@ -395,6 +437,22 @@ function App() {
             <div class={`banner ${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}>
               {notice.lines.length === 1 ? notice.lines[0] : <ul>{notice.lines.map((l) => <li>{l}</li>)}</ul>}
             </div>
+          )}
+          {HOSTED && !connected && (
+            <form class="card connect" onSubmit={connect}>
+              <div class="body" style={{ borderTop: 0 }}>
+                <h3 class="sub" style={{ marginTop: '8px' }}>Conectar para publicar</h3>
+                <p class="hint">Podés editar y ver la vista previa sin conectar. Para publicar, pegá un token de GitHub con permiso <b>Contents: Read and write</b> sobre <b>{REPO.owner}/{REPO.repo}</b>. Se guarda solo en este navegador.</p>
+                <label class="field">
+                  <span>Token de GitHub</span>
+                  <input type="password" autocomplete="off" spellcheck={false} placeholder="github_pat_…" value={tokenDraft} onInput={(e) => setTokenDraft((e.target as HTMLInputElement).value)} />
+                </label>
+                <div class="row-actions"><button class="btn primary" type="submit" disabled={!tokenDraft.trim() || !!busy}>Conectar</button></div>
+              </div>
+            </form>
+          )}
+          {HOSTED && connected && (
+            <p class="hint linked">Conectado a {REPO.owner}/{REPO.repo} · <button class="link" onClick={disconnect}>Olvidar token</button></p>
           )}
           {overflow.length > 0 && <div class="banner warn">El contenido no cabe en el panel {overflow.map((i) => i + 1).join(', ')} (marcado en rojo en la vista previa).</div>}
           {unplaced.length > 0 && <div class="banner warn">No se imprimen: {unplaced.map((s) => s.title).join(', ')}.</div>}

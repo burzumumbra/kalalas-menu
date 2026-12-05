@@ -40,6 +40,7 @@ function json(res: ServerResponse, status: number, body: unknown) {
 export function localApi(): Plugin {
   return {
     name: 'kalalas-local-api',
+    apply: 'serve',
     configureServer(server) {
       const root = server.config.root;
       const menuFile = join(root, 'menu.json');

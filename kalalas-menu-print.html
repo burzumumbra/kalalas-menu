@@ -145,7 +145,7 @@
     document.documentElement.classList.add('preview');
     addEventListener('message', async (e) => {
       if (e.origin !== location.origin || e.data?.type !== 'menu') return;
-      const overflow = await mount(e.data.menu, root);
+      const overflow = await mount(e.data.menu, root, e.data.images);
       parent.postMessage({ type: 'fit', overflow }, location.origin);
     });
     parent.postMessage({ type: 'ready' }, location.origin);

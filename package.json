@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build": "vite build && node scripts/build-site.mjs",
     "pdf": "node scripts/build-pdf.mjs",
     "migrate": "node scripts/migrate.mjs",
     "typecheck": "tsc --noEmit"
